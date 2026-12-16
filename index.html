@@ -1000,11 +1000,11 @@
       50% { transform: translateY(-7px) rotate(4deg); }
     }
 
-    /* ==================== CHAPTER 05: 3D BINDER ALBUM ==================== */
+    /* ==================== CHAPTER 05: SEAMLESS 3D BLUSH BINDER ALBUM ==================== */
     #ch-5 {
       align-items: center;
       justify-content: center;
-      padding: 28px 18px calc(var(--nav-h) + 34px);
+      padding: 24px 18px calc(var(--nav-h) + 28px);
       overflow-x: hidden;
     }
     .album-stage {
@@ -1013,8 +1013,8 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
-      perspective: 1600px;
+      gap: 12px;
+      perspective: 1800px;
     }
     .album-header {
       text-align: center;
@@ -1028,96 +1028,38 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: clamp(340px, 56dvh, 510px);
       width: 100%;
+      min-height: clamp(350px, 58dvh, 520px);
+      perspective: 1800px;
     }
 
-    /* Closed 6-ring binder cover */
-    .binder-closed {
+    /* Unified 3D book container: closed cover sits over right half of open spread, hinges open seamlessly */
+    .book-3d {
       position: relative;
-      width: clamp(250px, 30vw, 336px);
-      aspect-ratio: 3 / 4;
-      cursor: pointer;
-      transform-origin: left center;
-      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.35s ease;
-      filter: drop-shadow(0 20px 34px rgba(59,47,47,0.12));
-    }
-    .binder-closed:hover {
-      transform: translateY(-4px) rotateY(-8deg) scale(1.015);
-      filter: drop-shadow(0 26px 40px rgba(59,47,47,0.16));
-    }
-    .binder-closed.opening {
-      transform: rotateY(-108deg) scale(0.96);
-      opacity: 0;
-      pointer-events: none;
-    }
-    .binder-closed.hidden { display: none; }
-    .binder-closed img.cover-img {
-      width: 100%;
-      height: 100%;
-      object-fit: contain;
-      display: block;
-    }
-    .binder-cover-overlay {
-      position: absolute;
-      inset: 19% 16% 24% 22%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      text-align: center;
-      pointer-events: none;
-    }
-    .binder-cover-en {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(22px, 2.6vw, 30px);
-      color: var(--ink);
-      letter-spacing: 0.02em;
-      margin-top: 8px;
-    }
-    .binder-cover-cn {
-      font-family: var(--font-cn-display);
-      font-size: clamp(14px, 1.5vw, 17px);
-      letter-spacing: 0.24em;
-      color: var(--ink-muted);
-      margin-top: 6px;
-    }
-    .binder-cover-count {
-      margin-top: 18px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(143,168,216,0.55);
-      background: rgba(251,246,239,0.72);
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--mist-blue);
-    }
-    .binder-cover-cta {
-      margin-top: auto;
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.16em;
-      color: var(--ink-muted);
-      animation: pulseSoft 2s ease-in-out infinite;
-    }
-
-    /* Open 6-ring binder spread */
-    .binder-open {
-      position: relative;
-      width: min(94vw, 760px);
+      width: min(92vw, 720px);
       aspect-ratio: 4 / 3;
-      display: none;
-      opacity: 0;
-      transform: rotateY(16deg) scale(0.95);
-      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
-      filter: drop-shadow(0 22px 38px rgba(59,47,47,0.12));
+      transform-style: preserve-3d;
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateX(-22%);
     }
-    .binder-open.visible { display: block; }
-    .binder-open.shown {
+    .book-3d.is-open {
+      transform: translateX(0%);
+    }
+
+    /* Underlying open spread */
+    .binder-open {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      transform: scale(0.96);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+      filter: drop-shadow(0 22px 38px rgba(135,96,102,0.14));
+    }
+    .book-3d.is-open .binder-open {
       opacity: 1;
-      transform: rotateY(0deg) scale(1);
+      transform: scale(1);
+      pointer-events: auto;
     }
     .binder-open img.spread-img {
       width: 100%;
@@ -1126,15 +1068,169 @@
       display: block;
       pointer-events: none;
     }
+
+    /* Hinged 3D Front Cover aligned to the center spine (left: 47% -> right half) */
+    .binder-closed {
+      position: absolute;
+      top: 4%;
+      left: 46%;
+      width: 50%;
+      height: 92%;
+      transform-origin: 8% 50%;
+      transform-style: preserve-3d;
+      cursor: pointer;
+      z-index: 12;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease 0.35s, filter 0.35s ease;
+      filter: drop-shadow(0 18px 34px rgba(135,96,102,0.18));
+    }
+    .book-3d:not(.is-open) .binder-closed:hover {
+      transform: rotateY(-12deg) translateY(-3px);
+      filter: drop-shadow(0 24px 40px rgba(135,96,102,0.22));
+    }
+    .book-3d.is-open .binder-closed {
+      transform: rotateY(-165deg);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .binder-closed img.cover-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      backface-visibility: hidden;
+    }
+    .binder-cover-overlay {
+      position: absolute;
+      inset: 22% 16% 24% 22%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      pointer-events: none;
+      backface-visibility: hidden;
+    }
+    .binder-cover-en {
+      font-family: var(--font-script);
+      font-size: clamp(32px, 4.2vw, 46px);
+      line-height: 1.05;
+      color: #5C4346;
+      text-shadow: 0 1px 8px rgba(255,255,255,0.65);
+      margin-top: 8px;
+    }
+    .binder-cover-cn {
+      font-family: var(--font-poem);
+      font-size: clamp(13px, 1.4vw, 16px);
+      letter-spacing: 0.28em;
+      color: #8C6E72;
+      margin-top: 8px;
+    }
+    .binder-cover-count {
+      margin-top: 20px;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,163,169,0.55);
+      background: rgba(251,246,239,0.74);
+      font-family: var(--font-poem);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #9A7479;
+    }
+    .binder-cover-cta {
+      margin-top: auto;
+      font-family: var(--font-poem);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #9A7479;
+      animation: pulseSoft 2s ease-in-out infinite;
+    }
+
+    /* Interactive page-turn sheet animation */
     .spread-pages {
       position: absolute;
-      inset: 14% 9.5% 13% 9.5%;
+      inset: 14% 11.5% 13% 9.5%;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 11%;
+      gap: 10%;
       align-items: center;
       justify-items: center;
+      transform-style: preserve-3d;
     }
+    .page-flip-ghost {
+      position: absolute;
+      top: 10%;
+      bottom: 10%;
+      width: 40%;
+      background: linear-gradient(90deg, rgba(242,212,215,0.22), rgba(251,246,239,0.92));
+      border-radius: 6px;
+      pointer-events: none;
+      z-index: 20;
+      opacity: 0;
+      box-shadow: 0 8px 24px rgba(135,96,102,0.14);
+    }
+    .page-flip-ghost.flip-next {
+      right: 10%;
+      transform-origin: left center;
+      animation: pageFlipNext 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-flip-ghost.flip-prev {
+      left: 10%;
+      transform-origin: right center;
+      animation: pageFlipPrev 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pageFlipNext {
+      0% { opacity: 0.85; transform: rotateY(0deg); }
+      50% { opacity: 0.92; transform: rotateY(-90deg); }
+      100% { opacity: 0; transform: rotateY(-172deg); }
+    }
+    @keyframes pageFlipPrev {
+      0% { opacity: 0.85; transform: rotateY(0deg); }
+      50% { opacity: 0.92; transform: rotateY(90deg); }
+      100% { opacity: 0; transform: rotateY(172deg); }
+    }
+
+    /* Clickable direct page-turn edge zones (no manual buttons needed!) */
+    .page-turn-zone {
+      position: absolute;
+      top: 10%;
+      bottom: 10%;
+      width: 14%;
+      z-index: 18;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-end;
+      padding: 12px 8px;
+      transition: background 0.25s ease;
+    }
+    .page-turn-zone.left {
+      left: 7%;
+      justify-content: flex-start;
+      border-radius: 12px 0 0 12px;
+    }
+    .page-turn-zone.right {
+      right: 9%;
+      justify-content: flex-end;
+      border-radius: 0 12px 12px 0;
+    }
+    .page-turn-zone .curl-hint {
+      font-family: var(--font-poem);
+      font-size: 11px;
+      color: #9A7479;
+      opacity: 0.45;
+      transition: all 0.25s ease;
+      user-select: none;
+    }
+    .page-turn-zone:hover .curl-hint {
+      opacity: 1;
+      transform: scale(1.08);
+    }
+    .page-turn-zone.left:hover {
+      background: linear-gradient(90deg, rgba(242,212,215,0.22), transparent);
+    }
+    .page-turn-zone.right:hover {
+      background: linear-gradient(270deg, rgba(242,212,215,0.22), transparent);
+    }
+
     .spread-slot {
       width: 100%;
       height: 100%;
@@ -1143,39 +1239,40 @@
       align-items: center;
       justify-content: center;
       position: relative;
+      cursor: pointer;
     }
     .spread-page-label {
       position: absolute;
-      top: -16px;
+      top: -14px;
       font-family: var(--font-mono);
       font-size: 9px;
       letter-spacing: 0.16em;
-      color: var(--ink-muted);
+      color: #9A7479;
       opacity: 0.78;
     }
     /* Mini scent card tucked inside frosted binder sleeve */
     .mini-sleeve {
       position: relative;
-      width: 88%;
-      max-width: 224px;
+      width: 84%;
+      max-width: 214px;
       aspect-ratio: 3 / 4.25;
       padding: 6px;
       border-radius: 6px;
-      background: rgba(255,255,255,0.42);
+      background: rgba(255,255,255,0.44);
       border: 1px solid rgba(232,185,190,0.45);
-      box-shadow: inset 0 1px 4px rgba(255,255,255,0.8), 0 8px 18px rgba(59,47,47,0.08);
+      box-shadow: inset 0 1px 4px rgba(255,255,255,0.85), 0 8px 18px rgba(135,96,102,0.09);
       cursor: pointer;
       transition: transform 0.3s ease, box-shadow 0.3s ease;
     }
     .mini-sleeve:hover {
       transform: translateY(-4px) scale(1.025);
-      box-shadow: inset 0 1px 4px rgba(255,255,255,0.9), 0 14px 26px rgba(59,47,47,0.14);
+      box-shadow: inset 0 1px 4px rgba(255,255,255,0.9), 0 14px 26px rgba(135,96,102,0.15);
     }
     .mini-card {
       position: relative;
       width: 100%;
       height: 100%;
-      padding: 12px 11px 10px;
+      padding: 11px 10px 9px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -1199,9 +1296,9 @@
     .mini-card .mc-sig { font-family: var(--font-script); font-size: 16px; color: var(--ink); line-height: 1; }
     .empty-slot-hint {
       width: 82%;
-      max-width: 210px;
+      max-width: 204px;
       aspect-ratio: 3 / 4.25;
-      border: 1.5px dashed rgba(232,185,190,0.65);
+      border: 1.5px dashed rgba(232,185,190,0.68);
       border-radius: 6px;
       display: flex;
       flex-direction: column;
@@ -1210,26 +1307,25 @@
       gap: 8px;
       padding: 16px;
       text-align: center;
-      color: var(--ink-muted);
+      color: #9A7479;
       font-size: 12px;
       cursor: pointer;
       transition: background 0.25s;
     }
-    .empty-slot-hint:hover { background: rgba(242,212,215,0.18); }
+    .empty-slot-hint:hover { background: rgba(242,212,215,0.2); }
 
+    .album-hint-bar {
+      font-size: 12px;
+      color: #9A7479;
+      letter-spacing: 0.08em;
+      min-height: 18px;
+    }
     .album-controls {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
       flex-wrap: wrap;
-    }
-    .album-pager {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      padding: 0 6px;
     }
 
     /* ==================== CHAPTER 06: FINALE ==================== */
@@ -1523,47 +1619,54 @@
     </div>
   </section>
 
-  <!-- CHAPTER 05: 3D BINDER ALBUM -->
+  <!-- CHAPTER 05: SEAMLESS 3D BLUSH BINDER ALBUM -->
   <section id="ch-5" class="chapter" aria-label="气味卡册">
     <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/bow_1.png" alt="" style="top:12%;left:10%;width:46px;animation-delay:0.4s;" />
     <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/feather_1.png" alt="" style="bottom:20%;right:9%;width:52px;animation-delay:1.8s;" />
-    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/star_1.png" alt="" style="top:24%;right:14%;width:24px;animation-delay:2.5s;" />
+    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/petal_1.png" alt="" style="top:24%;right:14%;width:28px;animation-delay:2.5s;" />
 
     <div class="album-stage">
       <div class="album-header">
-        <div class="sec-tag">05 · SCENT ARCHIVE</div>
+        <div class="sec-tag" style="color:#C28D95;">05 · SCENT ARCHIVE</div>
         <h2 class="sec-title" style="margin:2px 0 0;">我的气味卡册</h2>
       </div>
 
       <div class="album-book-wrap">
-        <!-- Closed 6-ring binder -->
-        <div class="binder-closed" id="binder-closed" onclick="openBinder()" title="点击翻开气味卡册">
-          <img class="cover-img" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/08_album/H1_binder_cover.png" alt="活页气味卡册封面" />
-          <div class="binder-cover-overlay">
-            <div class="binder-cover-en">Scent Archive</div>
-            <div class="binder-cover-cn">气味收集册</div>
-            <div class="binder-cover-count" id="binder-count">已收录 2 张气味</div>
-            <div class="binder-cover-cta">✦ 点击封面翻开 · CLICK TO OPEN</div>
+        <div class="book-3d" id="book-3d">
+          <!-- Open spread underneath -->
+          <div class="binder-open" id="binder-open">
+            <img class="spread-img" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/08_album/H2_binder_open_v2.png" alt="展开的柔雾粉活页气味卡册" />
+            <div class="page-flip-ghost" id="page-flip-ghost"></div>
+            <div class="page-turn-zone left" onclick="handleDirectPageTurn(-1)" title="点击翻回上一页或合上卡册">
+              <span class="curl-hint" id="left-curl-hint">‹ 翻页</span>
+            </div>
+            <div class="page-turn-zone right" onclick="handleDirectPageTurn(1)" title="点击翻到下一页">
+              <span class="curl-hint" id="right-curl-hint">翻页 ›</span>
+            </div>
+            <div class="spread-pages">
+              <div class="spread-slot" id="spread-left"></div>
+              <div class="spread-slot" id="spread-right"></div>
+            </div>
           </div>
-        </div>
 
-        <!-- Open 6-ring binder spread -->
-        <div class="binder-open" id="binder-open">
-          <img class="spread-img" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/08_album/H2_binder_open.png" alt="展开的活页气味卡册" />
-          <div class="spread-pages">
-            <div class="spread-slot" id="spread-left"></div>
-            <div class="spread-slot" id="spread-right"></div>
+          <!-- Hinged 3D front cover -->
+          <div class="binder-closed" id="binder-closed" onclick="openBinder()" title="点击翻开气味卡册">
+            <img class="cover-img" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/08_album/H1_binder_cover_v2.png" alt="柔雾粉活页气味卡册封面" />
+            <div class="binder-cover-overlay">
+              <div class="binder-cover-en">Scent Archive</div>
+              <div class="binder-cover-cn">气味收集册</div>
+              <div class="binder-cover-count" id="binder-count">已收录 2 张气味</div>
+              <div class="binder-cover-cta">轻触封面翻开</div>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="album-controls" id="album-controls">
-        <button class="pill-btn" id="album-prev-btn" style="display:none;" onclick="turnAlbumPage(-1)">← 上一页</button>
-        <span class="album-pager" id="album-pager" style="display:none;">1 / 1</span>
-        <button class="pill-btn" id="album-next-btn" style="display:none;" onclick="turnAlbumPage(1)">下一页 →</button>
-        <button class="pill-btn" id="album-close-btn" style="display:none;" onclick="closeBinder()">合上卡册</button>
+      <div class="album-hint-bar" id="album-hint-bar">轻触封面翻开你的柔雾活页卡册</div>
+
+      <div class="album-controls">
         <button class="pill-btn" onclick="goChapter(3, '#F2D4D7')">再去调一瓶</button>
-        <button class="pill-btn primary" onclick="goChapter(6, '#DCCFE3')">前往尾页 →</button>
+        <button class="pill-btn primary" onclick="goChapter(6, '#F2D4D7')">前往尾页 →</button>
       </div>
     </div>
   </section>
@@ -2065,8 +2168,8 @@
     (function preloadCardAssets() {
       [
         `${BASE}/06_card/E1_cardstock.png`,
-        `${BASE}/08_album/H1_binder_cover.png`,
-        `${BASE}/08_album/H2_binder_open.png`,
+        `${BASE}/08_album/H1_binder_cover_v2.png`,
+        `${BASE}/08_album/H2_binder_open_v2.png`,
         ...DATA.flowers,
       ].forEach(url => {
         const im = new Image();
@@ -2244,83 +2347,93 @@
       document.getElementById('keep-modal').classList.remove('open');
     }
 
-    /* ==================== CHAPTER 05: 3D BINDER ALBUM ==================== */
+    /* ==================== CHAPTER 05: SEAMLESS 3D BLUSH BINDER ALBUM ==================== */
     function prepareAlbumChapter() {
       document.getElementById('binder-count').textContent = `已收录 ${state.archive.length} 张气味`;
       state.albumSpread = 0;
-      closeBinder(true);
+      state.binderOpen = false;
+      renderAlbumSpread();
+      document.getElementById('book-3d').classList.remove('is-open');
+      updateAlbumHints();
     }
 
     function openBinder() {
       if (state.binderOpen) return;
       state.binderOpen = true;
-      const closed = document.getElementById('binder-closed');
-      const openEl = document.getElementById('binder-open');
-      closed.classList.add('opening');
-      setTimeout(() => {
-        closed.classList.add('hidden');
-        openEl.classList.add('visible');
-        renderAlbumSpread();
-        requestAnimationFrame(() => openEl.classList.add('shown'));
-        updateAlbumControls();
-      }, 360);
+      renderAlbumSpread();
+      document.getElementById('book-3d').classList.add('is-open');
+      updateAlbumHints();
     }
 
-    function closeBinder(instant = false) {
+    function closeBinder() {
       state.binderOpen = false;
-      const closed = document.getElementById('binder-closed');
-      const openEl = document.getElementById('binder-open');
-      openEl.classList.remove('shown');
-      const finish = () => {
-        openEl.classList.remove('visible');
-        closed.classList.remove('hidden', 'opening');
-        updateAlbumControls();
-      };
-      if (instant) finish();
-      else setTimeout(finish, 320);
+      document.getElementById('book-3d').classList.remove('is-open');
+      updateAlbumHints();
     }
 
-    function turnAlbumPage(delta) {
+    function handleDirectPageTurn(delta) {
+      if (!state.binderOpen) return;
       const totalSpreads = Math.max(1, Math.ceil(state.archive.length / 2));
+      if (delta < 0 && state.albumSpread === 0) {
+        closeBinder();
+        return;
+      }
       const next = state.albumSpread + delta;
       if (next < 0 || next >= totalSpreads) return;
-      state.albumSpread = next;
-      const openEl = document.getElementById('binder-open');
-      openEl.style.transform = `rotateY(${delta > 0 ? -8 : 8}deg) scale(0.985)`;
+      const ghost = document.getElementById('page-flip-ghost');
+      ghost.classList.remove('flip-next', 'flip-prev');
+      void ghost.offsetWidth;
+      ghost.classList.add(delta > 0 ? 'flip-next' : 'flip-prev');
       setTimeout(() => {
+        state.albumSpread = next;
         renderAlbumSpread();
-        updateAlbumControls();
-        openEl.style.transform = '';
-      }, 180);
+        updateAlbumHints();
+      }, 220);
     }
 
-    function updateAlbumControls() {
+    function updateAlbumHints() {
       const totalSpreads = Math.max(1, Math.ceil(state.archive.length / 2));
-      const show = state.binderOpen;
-      document.getElementById('album-prev-btn').style.display = show ? 'inline-flex' : 'none';
-      document.getElementById('album-next-btn').style.display = show ? 'inline-flex' : 'none';
-      document.getElementById('album-pager').style.display = show ? 'inline-block' : 'none';
-      document.getElementById('album-close-btn').style.display = show ? 'inline-flex' : 'none';
-      document.getElementById('album-prev-btn').disabled = state.albumSpread === 0;
-      document.getElementById('album-next-btn').disabled = state.albumSpread >= totalSpreads - 1;
-      document.getElementById('album-pager').textContent = `PAGE ${state.albumSpread + 1} / ${totalSpreads}`;
+      const bar = document.getElementById('album-hint-bar');
+      const leftHint = document.getElementById('left-curl-hint');
+      const rightHint = document.getElementById('right-curl-hint');
+      if (!state.binderOpen) {
+        bar.textContent = '轻触封面，翻开你的柔雾活页卡册';
+      } else {
+        bar.textContent = `第 ${state.albumSpread + 1} / ${totalSpreads} 跨页 · 直接轻触左右页边缘翻页，点卡片可放大`;
+        leftHint.textContent = state.albumSpread === 0 ? '‹ 合上' : '‹ 上一页';
+        rightHint.textContent = state.albumSpread < totalSpreads - 1 ? '下一页 ›' : '';
+      }
     }
+
+    // Touch swipe directly on open binder to flip pages
+    (function initBinderSwipe() {
+      const openEl = document.getElementById('binder-open');
+      let sx = 0;
+      openEl.addEventListener('pointerdown', (e) => { sx = e.clientX; });
+      openEl.addEventListener('pointerup', (e) => {
+        const dx = e.clientX - sx;
+        if (Math.abs(dx) > 48) handleDirectPageTurn(dx < 0 ? 1 : -1);
+      });
+    })();
 
     function renderAlbumSpread() {
       const idxL = state.albumSpread * 2;
       const idxR = idxL + 1;
-      renderAlbumSlot('spread-left', state.archive[idxL], idxL + 1);
-      renderAlbumSlot('spread-right', state.archive[idxR], idxR + 1);
+      renderAlbumSlot('spread-left', state.archive[idxL], idxL + 1, -1);
+      renderAlbumSlot('spread-right', state.archive[idxR], idxR + 1, 1);
     }
 
-    function renderAlbumSlot(slotId, entry, pageNum) {
+    function renderAlbumSlot(slotId, entry, pageNum, turnDir) {
       const el = document.getElementById(slotId);
       el.innerHTML = `<div class="spread-page-label">NO. ${String(pageNum).padStart(2, '0')}</div>`;
+      el.onclick = (e) => {
+        if (e.target === el) handleDirectPageTurn(turnDir);
+      };
       if (!entry) {
         const empty = document.createElement('div');
         empty.className = 'empty-slot-hint';
         empty.innerHTML = `<span style="font-size:18px;opacity:0.65;">＋</span><span>空着的一页<br/>去调一瓶新气味吧</span>`;
-        empty.onclick = () => goChapter(3, '#F2D4D7');
+        empty.onclick = (e) => { e.stopPropagation(); goChapter(3, '#F2D4D7'); };
         el.appendChild(empty);
         return;
       }
@@ -2349,7 +2462,7 @@
           </div>
         </div>
       `;
-      sleeve.onclick = () => openKeepModalForCard(entry, false);
+      sleeve.onclick = (e) => { e.stopPropagation(); openKeepModalForCard(entry, false); };
       el.appendChild(sleeve);
     }
 
