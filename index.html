@@ -1,0 +1,1878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>情绪气味台 · The Scent of Moods</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=IBM+Plex+Mono:wght@400;500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+SC:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-app: #FBF6EF;
+      --bg-cardstock: #F5EFE6;
+      --ink: #3B2F2F;
+      --ink-muted: #7D6B6B;
+      --blush: #F2D4D7;
+      --blush-deep: #E8B9BE;
+      --peach: #F3C9B5;
+      --lavender: #DCCFE3;
+      --silver: #D9D5D1;
+      --sage: #B9C4A7;
+      --mist-blue: #8FA8D8;
+
+      --font-display: 'Bodoni Moda', 'Noto Serif SC', serif;
+      --font-cn-display: 'Noto Serif SC', serif;
+      --font-script: 'Pinyon Script', cursive;
+      --font-poem: 'LXGW WenKai TC', 'Noto Serif SC', serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+      --nav-h: 64px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: var(--bg-app);
+      color: var(--ink);
+      font-family: var(--font-poem);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Ambient paper & global canvas */
+    #paper-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.14;
+      background-image: url('https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/E2_paper.png');
+      background-size: 520px 520px;
+      background-repeat: repeat;
+      mix-blend-mode: multiply;
+    }
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 45;
+    }
+
+    /* Watercolor chapter transition veil */
+    #wc-veil {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at 50% 50%, var(--veil-color, #F2D4D7) 0%, rgba(251,246,239,0.96) 72%);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    #wc-veil.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    /* Chapter container */
+    .chapter {
+      display: none;
+      position: relative;
+      z-index: 10;
+      min-height: 100dvh;
+      width: 100%;
+      padding-bottom: calc(var(--nav-h) + 24px);
+      animation: chapterFadeIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .chapter.active { display: flex; flex-direction: column; }
+    @keyframes chapterFadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ==================== CHAPTER 01: OPENING ==================== */
+    #ch-1 {
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 40px 24px calc(var(--nav-h) + 32px);
+    }
+    .mist-aura {
+      position: absolute;
+      width: min(58vw, 620px);
+      height: min(58vw, 620px);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(242,212,215,0.52) 0%, rgba(243,201,181,0.22) 45%, rgba(251,246,239,0) 72%);
+      filter: blur(36px);
+      pointer-events: none;
+      animation: auraBreath 7s ease-in-out infinite;
+    }
+    @keyframes auraBreath {
+      0%, 100% { transform: scale(0.95); opacity: 0.72; }
+      50% { transform: scale(1.08); opacity: 0.95; }
+    }
+    .open-hero {
+      position: relative;
+      z-index: 15;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      max-width: 780px;
+      animation: titleResolve 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes titleResolve {
+      from { filter: blur(12px); opacity: 0; transform: translateY(14px); }
+      to { filter: blur(0); opacity: 1; transform: translateY(0); }
+    }
+    .open-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      color: var(--mist-blue);
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .open-cn {
+      font-family: var(--font-cn-display);
+      font-weight: 700;
+      font-size: clamp(44px, 7.6vw, 94px);
+      line-height: 1.08;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin: 0;
+    }
+    .open-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-weight: 400;
+      font-size: clamp(28px, 5vw, 64px);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      opacity: 0.86;
+      margin: 8px 0 0;
+      position: relative;
+    }
+    .open-en::after {
+      content: '';
+      position: absolute;
+      inset: 30% -8% -10% -8%;
+      background: linear-gradient(90deg, transparent 0%, rgba(242,212,215,0.45) 35%, rgba(251,246,239,0.55) 68%, transparent 100%);
+      filter: blur(10px);
+      pointer-events: none;
+    }
+    .open-sub {
+      font-family: var(--font-script);
+      font-size: clamp(24px, 3vw, 34px);
+      color: var(--ink-muted);
+      margin-top: 14px;
+      letter-spacing: 0.02em;
+      animation: subReveal 1.6s ease 0.35s both;
+    }
+    @keyframes subReveal {
+      from { opacity: 0; clip-path: inset(0 100% 0 0); }
+      to { opacity: 0.92; clip-path: inset(0 0 0 0); }
+    }
+    .open-actions {
+      margin-top: 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .pill-btn {
+      appearance: none;
+      border: 1px solid rgba(59,47,47,0.22);
+      background: rgba(251,246,239,0.82);
+      backdrop-filter: blur(6px);
+      color: var(--ink);
+      padding: 11px 26px;
+      border-radius: 999px;
+      font-family: var(--font-poem);
+      font-size: 14px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    .pill-btn:hover {
+      background: var(--ink);
+      color: var(--bg-app);
+      border-color: var(--ink);
+      transform: translateY(-1px);
+    }
+    .pill-btn.primary {
+      background: var(--ink);
+      color: var(--bg-app);
+      border-color: var(--ink);
+    }
+    .pill-btn.primary:hover {
+      background: #524242;
+      border-color: #524242;
+    }
+    .ghost-link {
+      background: none;
+      border: none;
+      color: var(--ink-muted);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      cursor: pointer;
+      padding: 6px 4px;
+      border-bottom: 1px solid transparent;
+      transition: all 0.25s ease;
+    }
+    .ghost-link:hover {
+      color: var(--mist-blue);
+      border-bottom-color: var(--mist-blue);
+    }
+
+    /* Orbiting items */
+    .orbit-item {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: clamp(72px, 8.2vw, 114px);
+      height: clamp(72px, 8.2vw, 114px);
+      pointer-events: auto;
+      cursor: pointer;
+      z-index: 12;
+      will-change: transform;
+      transition: filter 0.3s ease;
+    }
+    .orbit-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: drop-shadow(0 6px 14px rgba(59,47,47,0.06));
+      transition: transform 0.35s ease;
+    }
+    .orbit-item:hover img { transform: scale(1.16); }
+
+    .open-mascot {
+      position: absolute;
+      bottom: calc(var(--nav-h) + 14px);
+      left: clamp(18px, 4vw, 56px);
+      width: clamp(92px, 11vw, 148px);
+      z-index: 14;
+      pointer-events: none;
+      animation: gentleFloat 5s ease-in-out infinite;
+    }
+    .open-mascot img {
+      width: 100%;
+      height: auto;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-9px); }
+    }
+
+    .open-epigraph {
+      position: absolute;
+      bottom: calc(var(--nav-h) + 16px);
+      right: clamp(18px, 4vw, 56px);
+      max-width: 310px;
+      text-align: right;
+      z-index: 16;
+      pointer-events: none;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(251,246,239,0.78);
+      backdrop-filter: blur(4px);
+    }
+    .open-epigraph .ep-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+      margin: 0 0 4px;
+    }
+    .open-epigraph .ep-cn {
+      font-size: 13px;
+      line-height: 1.7;
+      color: var(--ink);
+      opacity: 0.85;
+      margin: 0 0 4px;
+    }
+    .open-epigraph .ep-author {
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin: 0 0 10px;
+    }
+    .live-clock {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--mist-blue);
+    }
+
+    /* ==================== CHAPTER 02: TWELVE MOODS ==================== */
+    #ch-2 {
+      padding: 44px clamp(20px, 5vw, 64px) calc(var(--nav-h) + 48px);
+      align-items: center;
+    }
+    .sec-head {
+      width: 100%;
+      max-width: 1180px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 28px;
+      border-bottom: 1px solid rgba(232,185,190,0.45);
+    }
+    .sec-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      color: var(--mist-blue);
+      text-transform: uppercase;
+    }
+    .sec-title {
+      font-family: var(--font-cn-display);
+      font-size: clamp(22px, 2.8vw, 30px);
+      font-weight: 600;
+      margin: 4px 0 0;
+    }
+    .sec-hint {
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+    .mood-grid {
+      width: 100%;
+      max-width: 1180px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 26px);
+    }
+    @media (max-width: 960px) { .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .mood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+    .mood-cell {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      cursor: pointer;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(232,185,190,0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px;
+      background: transparent;
+      transition: transform 0.35s ease;
+    }
+    .mood-cell:hover { transform: translateY(-2px); }
+    .mood-bloom {
+      position: absolute;
+      inset: 0;
+      opacity: 0.38;
+      clip-path: circle(0% at var(--mx, 50%) var(--my, 50%));
+      transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .mood-cell.lit .mood-bloom {
+      clip-path: circle(145% at var(--mx, 50%) var(--my, 50%));
+    }
+    .mood-top {
+      position: relative;
+      z-index: 4;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .mood-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--mist-blue);
+    }
+    .mood-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .mood-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-left: 4px;
+      font-weight: 400;
+    }
+    .mood-art {
+      position: relative;
+      flex: 1;
+      width: 100%;
+      margin: 4px 0;
+    }
+    .mood-art img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      padding: 6px;
+      pointer-events: none;
+    }
+    .mood-art img.img-line {
+      opacity: 0.96;
+      filter: contrast(1.14);
+      transition: opacity 0.55s ease;
+    }
+    .mood-art img.img-color {
+      clip-path: circle(0% at var(--mx, 50%) var(--my, 50%));
+      transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .mood-cell.lit .mood-art img.img-line { opacity: 0.12; }
+    .mood-cell.lit .mood-art img.img-color {
+      clip-path: circle(145% at var(--mx, 50%) var(--my, 50%));
+    }
+    .mood-info {
+      position: relative;
+      z-index: 4;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all 0.4s ease;
+    }
+    .mood-cell.lit .mood-info {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .mood-note {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 3px;
+    }
+    .mood-poem {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* ==================== CHAPTER 03: BLENDING STUDIO ==================== */
+    #ch-3 {
+      padding: 36px clamp(18px, 4vw, 56px) calc(var(--nav-h) + 32px);
+      align-items: center;
+      justify-content: center;
+    }
+    .blend-wrap {
+      width: 100%;
+      max-width: 1140px;
+      display: grid;
+      grid-template-columns: 0.92fr 1.18fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: center;
+    }
+    @media (max-width: 860px) {
+      .blend-wrap { grid-template-columns: 1fr; gap: 24px; }
+    }
+    .bottle-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .bottle-box {
+      position: relative;
+      width: clamp(250px, 28vw, 340px);
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .bottle-box.shaking {
+      animation: bottleShake 0.65s ease-in-out;
+    }
+    @keyframes bottleShake {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-5deg) scale(1.03); }
+      45% { transform: rotate(5deg) scale(1.04); }
+      70% { transform: rotate(-3deg) scale(1.02); }
+    }
+    /* Liquid canvas locked strictly inside square C1_bottle glass cavity */
+    .bottle-liquid-mask {
+      position: absolute;
+      top: 41%;
+      bottom: 20%;
+      left: 34%;
+      right: 34%;
+      border-radius: 22px 22px 26px 26px;
+      overflow: hidden;
+      z-index: 1;
+    }
+    #bottle-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      mix-blend-mode: multiply;
+    }
+    .bottle-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 12px 24px rgba(59,47,47,0.06));
+    }
+    .bottle-mascot {
+      position: absolute;
+      right: -28px;
+      bottom: 8px;
+      width: clamp(104px, 11vw, 138px);
+      z-index: 3;
+      pointer-events: none;
+      transform-origin: bottom center;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .bottle-mascot.hop { transform: translateY(-10px) rotate(-4deg) scale(1.04); }
+    .droplet {
+      position: absolute;
+      top: 6%;
+      left: 50%;
+      width: 14px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%;
+      transform: translateX(-50%);
+      z-index: 4;
+      pointer-events: none;
+      opacity: 0;
+    }
+    .droplet.drop {
+      animation: dropFall 0.65s cubic-bezier(0.5, 0, 0.75, 0) forwards;
+    }
+    @keyframes dropFall {
+      0% { top: 4%; opacity: 0.9; transform: translateX(-50%) scale(0.7); }
+      75% { top: 48%; opacity: 0.95; transform: translateX(-50%) scale(1.05); }
+      100% { top: 56%; opacity: 0; transform: translateX(-50%) scale(2.2); filter: blur(6px); }
+    }
+    .formula-readout {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      line-height: 1.8;
+    }
+    .formula-readout strong { color: var(--ink); font-weight: 700; }
+
+    /* Blending controls */
+    .blend-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-left: clamp(0px, 2vw, 34px);
+      border-left: 1px solid rgba(232,185,190,0.42);
+    }
+    @media (max-width: 860px) {
+      .blend-controls { padding-left: 0; border-left: none; border-top: 1px solid rgba(232,185,190,0.42); padding-top: 22px; }
+    }
+    .step-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      color: var(--mist-blue);
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .step-label span.zh {
+      font-family: var(--font-poem);
+      color: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+    .opt-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .opt-grid-12 {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 560px) { .opt-grid-12 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+    .opt-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 6px 8px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: all 0.28s ease;
+      opacity: 0.62;
+    }
+    .opt-btn:hover { opacity: 0.92; transform: translateY(-2px); }
+    .opt-btn.selected {
+      opacity: 1;
+      background: rgba(242,212,215,0.28);
+      border-color: var(--blush-deep);
+      box-shadow: 0 4px 14px rgba(232,185,190,0.22);
+    }
+    .opt-btn img {
+      width: 50px;
+      height: 50px;
+      object-fit: contain;
+      pointer-events: none;
+    }
+    .opt-grid-12 .opt-btn img { width: 42px; height: 42px; }
+    .opt-btn .opt-name {
+      font-size: 12px;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+    .opt-btn .opt-note {
+      font-size: 10px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .blend-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      padding-top: 14px;
+      border-top: 1px solid rgba(232,185,190,0.4);
+    }
+    .sig-input {
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(59,47,47,0.28);
+      padding: 6px 4px;
+      font-family: var(--font-script);
+      font-size: 28px;
+      color: var(--ink);
+      width: 210px;
+      outline: none;
+      transition: border-color 0.25s;
+    }
+    .sig-input::placeholder { color: rgba(125,107,107,0.48); }
+    .sig-input:focus { border-bottom-color: var(--mist-blue); }
+
+    /* ==================== CHAPTER 04: SCENT CARD (THICK COTTON) ==================== */
+    #ch-4 {
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 18px calc(var(--nav-h) + 48px);
+      overflow-x: hidden;
+    }
+    .printer-slot {
+      width: min(92vw, 380px);
+      height: 40px;
+      background: rgba(251,246,239,0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(232,185,190,0.65);
+      border-top: none;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 8px 24px rgba(232,185,190,0.22);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 7px;
+      gap: 4px;
+      position: relative;
+      z-index: 30;
+    }
+    .printer-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: var(--ink-muted);
+    }
+    .printer-slit {
+      width: 82%;
+      height: 6px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, rgba(59,47,47,0.18), rgba(59,47,47,0.05));
+    }
+
+    .dispense-viewport {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+      padding: 0 12px 32px;
+      margin-top: -6px;
+      perspective: 1100px;
+    }
+    .dispense-track {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform: translateY(-108%);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .dispense-track.jitter {
+      animation: microJitter 0.11s linear;
+    }
+    @keyframes microJitter {
+      0%, 100% { margin-left: 0; }
+      50% { margin-left: 1.5px; }
+    }
+
+    /* Perforated cotton stub ABOVE the card so nothing on the card gets cut off */
+    .tear-stub {
+      width: min(86vw, 336px);
+      height: 24px;
+      background-color: var(--bg-cardstock);
+      background-image: url('https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/06_card/E1_cardstock.png');
+      background-size: cover;
+      border-bottom: 2px dashed rgba(232,185,190,0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--ink-muted);
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+    .tear-stub.torn {
+      opacity: 0;
+      height: 0;
+      border-bottom-width: 0;
+      transform: translateY(-26px);
+      overflow: hidden;
+    }
+
+    /* The Thick Cotton Cardstock */
+    .scent-card-wrap {
+      position: relative;
+      cursor: grab;
+      user-select: none;
+      touch-action: none;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.55s ease;
+      transform-style: preserve-3d;
+    }
+    .scent-card-wrap:active { cursor: grabbing; }
+    .scent-card-wrap.torn {
+      cursor: default;
+      margin-top: 18px;
+    }
+
+    .scent-card {
+      position: relative;
+      width: min(86vw, 336px);
+      min-height: 416px;
+      padding: 20px 22px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: var(--bg-cardstock);
+      background-image: url('https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/06_card/E1_cardstock.png');
+      background-size: 100% 100%;
+      border-radius: 3px;
+      /* Thick layered cotton cardstock edge & elevation */
+      box-shadow:
+        0 1px 0 #ebe3d6,
+        0 2px 0 #e3d9ca,
+        0 3px 0 #dcd0bf,
+        0 18px 36px rgba(59,47,47,0.14),
+        0 4px 10px rgba(59,47,47,0.08);
+      overflow: hidden;
+    }
+    .card-time-tint {
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .card-flower-bg {
+      position: absolute;
+      inset: 6px;
+      background-size: cover;
+      background-position: center;
+      opacity: 0.25;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 2;
+      transition: opacity 0.45s ease;
+    }
+    .card-inner {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(59,47,47,0.12);
+    }
+    .card-pyramid {
+      margin: 12px 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .pyr-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .pyr-tier {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--mist-blue);
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .pyr-val {
+      font-size: 14px;
+      color: var(--ink);
+      text-align: right;
+    }
+    .pyr-val em {
+      font-style: normal;
+      color: var(--ink-muted);
+      font-size: 12px;
+      margin-left: 6px;
+    }
+    .card-poem-box {
+      margin: auto 0;
+      padding: 12px 0;
+      border-top: 1px solid rgba(232,185,190,0.45);
+      border-bottom: 1px solid rgba(232,185,190,0.45);
+    }
+    .card-poem {
+      font-size: 15px;
+      line-height: 1.95;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin: 0 0 8px;
+    }
+    .card-author {
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: right;
+      margin: 0;
+    }
+    .card-bottom {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .card-stamps {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .card-stamps img {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      opacity: 0.78;
+      mix-blend-mode: multiply;
+    }
+    .card-sig-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .card-sig {
+      font-family: var(--font-script);
+      font-size: 28px;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .wax-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #F7DFE2, #E4B2B8);
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.6), 0 2px 6px rgba(125,107,107,0.22);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 11px;
+      color: rgba(251,246,239,0.92);
+      flex-shrink: 0;
+    }
+    .card-foot-note {
+      margin-top: 12px;
+      text-align: center;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      color: var(--ink-muted);
+      opacity: 0.75;
+    }
+
+    .tear-prompt {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.35s ease;
+    }
+    .tear-prompt.hidden { opacity: 0; pointer-events: none; height: 0; margin: 0; overflow: hidden; }
+    .tear-hint-text {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      animation: pulseSoft 2s ease-in-out infinite;
+    }
+    @keyframes pulseSoft { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+
+    .card-actions {
+      margin-top: 14px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.5s ease;
+    }
+    .card-actions.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Fullscreen Keep Card Modal */
+    #keep-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(251,246,239,0.94);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+    }
+    #keep-modal.open { display: flex; }
+    .keep-tip {
+      font-size: 13px;
+      color: var(--ink-muted);
+      letter-spacing: 0.1em;
+    }
+
+    /* ==================== CHAPTER 05: FINALE ==================== */
+    #ch-5 {
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 40px 24px calc(var(--nav-h) + 32px);
+    }
+    .finale-ring {
+      position: absolute;
+      width: min(80vw, 74dvh, 560px);
+      height: min(80vw, 74dvh, 560px);
+      pointer-events: none;
+      animation: slowSpin 75s linear infinite;
+    }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .finale-orb {
+      position: absolute;
+      width: clamp(46px, 5.4vw, 66px);
+      height: clamp(46px, 5.4vw, 66px);
+      left: 50%;
+      top: 50%;
+    }
+    .finale-orb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0.84;
+      animation: counterSpin 75s linear infinite;
+    }
+    @keyframes counterSpin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+    .finale-core {
+      position: relative;
+      z-index: 15;
+      text-align: center;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(251,246,239,0.92) 45%, rgba(251,246,239,0) 100%);
+    }
+    .finale-en {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(22px, 3vw, 32px);
+      color: var(--ink);
+      margin: 0;
+    }
+    .finale-cn {
+      font-size: 16px;
+      color: var(--ink);
+      letter-spacing: 0.1em;
+      margin: 0;
+    }
+    .finale-author {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin: 0 0 6px;
+    }
+    .finale-mascot {
+      width: 112px;
+      height: auto;
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+    .finale-credit {
+      font-family: var(--font-mono);
+      font-size: clamp(10px, 1.1vw, 11px);
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      white-space: nowrap;
+    }
+
+    /* ==================== BOTTOM NAV & INDEX DRAWER ==================== */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-h);
+      padding: 0 clamp(18px, 4vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 50;
+      background: rgba(251,246,239,0.88);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid rgba(232,185,190,0.32);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.14em;
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--ink);
+      cursor: pointer;
+      padding: 6px 8px;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      transition: opacity 0.2s, color 0.2s;
+    }
+    .nav-btn:hover:not(:disabled) { color: var(--mist-blue); }
+    .nav-btn:disabled { opacity: 0.28; cursor: not-allowed; }
+    .nav-arrows { display: flex; align-items: center; gap: 14px; }
+
+    #index-drawer {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(251,246,239,0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 24px;
+    }
+    #index-drawer.open { display: flex; }
+    .idx-item {
+      background: none;
+      border: none;
+      border-bottom: 1px solid rgba(232,185,190,0.45);
+      width: min(88vw, 380px);
+      padding: 14px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      cursor: pointer;
+      color: var(--ink);
+      transition: all 0.25s;
+    }
+    .idx-item:hover { padding-left: 16px; color: var(--mist-blue); }
+    .idx-num { font-family: var(--font-mono); font-size: 12px; color: var(--mist-blue); }
+    .idx-name { font-size: 17px; }
+    .idx-en { font-family: var(--font-display); font-style: italic; font-size: 13px; color: var(--ink-muted); }
+
+    @media (max-width: 640px) {
+      .open-mascot { width: 84px; bottom: calc(var(--nav-h) + 8px); left: 12px; }
+      .open-epigraph { max-width: 210px; bottom: calc(var(--nav-h) + 12px); right: 14px; }
+      .open-epigraph .ep-en { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div id="paper-overlay"></div>
+  <canvas id="ambient-canvas"></canvas>
+  <div id="wc-veil"></div>
+
+  <!-- CHAPTER 01: OPENING -->
+  <section id="ch-1" class="chapter active" aria-label="开场">
+    <div class="mist-aura"></div>
+    <div id="orbit-container"></div>
+
+    <div class="open-hero">
+      <div class="open-kicker">01 · HELLO, SCENT</div>
+      <h1 class="open-cn">情绪气味台</h1>
+      <h2 class="open-en">The Scent of Moods</h2>
+      <div class="open-sub">a little counter for how you feel</div>
+      <div class="open-actions">
+        <button class="pill-btn primary" onclick="goChapter(2, '#F2D4D7')">进入情绪图鉴 · Explore</button>
+        <button class="ghost-link" onclick="goChapter(3, '#F3C9B5')">直接去调香 →</button>
+      </div>
+    </div>
+
+    <div class="open-mascot">
+      <img src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/01_girl/A1_girl_smell.png" alt="彩铅小女孩闻花" />
+    </div>
+
+    <div class="open-epigraph">
+      <p class="ep-en">What's in a name? That which we call a rose / By any other name would smell as sweet.</p>
+      <p class="ep-cn">名字有什么意义？我们叫作玫瑰的那种花，换个名字，依然芬芳。</p>
+      <p class="ep-author">—— 莎士比亚《罗密欧与朱丽叶》</p>
+      <div class="live-clock" id="live-clock">此刻 --:-- · 今天，你是什么气味？</div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 02: TWELVE MOODS -->
+  <section id="ch-2" class="chapter" aria-label="情绪图鉴">
+    <header class="sec-head">
+      <div>
+        <div class="sec-tag">02 · TWELVE MOODS</div>
+        <h2 class="sec-title">情绪图鉴</h2>
+      </div>
+      <div class="sec-hint">轻触或悬停，水彩从线稿晕开 · 点击带入调香台</div>
+    </header>
+    <div class="mood-grid" id="mood-grid"></div>
+  </section>
+
+  <!-- CHAPTER 03: BLENDING STUDIO -->
+  <section id="ch-3" class="chapter" aria-label="调香台">
+    <div class="blend-wrap">
+      <div class="bottle-stage">
+        <div class="bottle-box" id="bottle-box">
+          <div class="droplet" id="droplet"></div>
+          <div class="bottle-liquid-mask">
+            <canvas id="bottle-canvas"></canvas>
+          </div>
+          <img class="bottle-img" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/05_bottle/C1_bottle.png" alt="玻璃香水瓶" />
+          <img class="bottle-mascot" id="bottle-mascot" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/01_girl/A2_girl_bottle.png" alt="抱着香水瓶的小女孩" />
+        </div>
+        <div class="formula-readout" id="formula-readout"></div>
+      </div>
+
+      <div class="blend-controls">
+        <div>
+          <div class="step-label"><span>01 · TOP NOTE / TIME</span><span class="zh">此刻 · 前调</span></div>
+          <div class="opt-row" id="time-opts"></div>
+        </div>
+        <div>
+          <div class="step-label"><span>02 · HEART NOTE / WEATHER</span><span class="zh">天气 · 中调与瓶内粒子</span></div>
+          <div class="opt-row" id="weather-opts"></div>
+        </div>
+        <div>
+          <div class="step-label"><span>03 · BASE NOTE / MOOD</span><span class="zh">心情 · 尾调与诗句</span></div>
+          <div class="opt-grid-12" id="mood-opts"></div>
+        </div>
+        <div class="blend-footer">
+          <input id="sig-input" class="sig-input" type="text" maxlength="22" placeholder="a quiet someone" aria-label="署名" />
+          <button class="pill-btn primary" id="blend-btn">调一瓶 · Blend</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 04: SCENT CARD -->
+  <section id="ch-4" class="chapter" aria-label="气味卡">
+    <div class="printer-slot">
+      <div class="printer-label">SCENT CARD · 情绪气味卡</div>
+      <div class="printer-slit"></div>
+    </div>
+
+    <div class="dispense-viewport">
+      <div class="dispense-track" id="dispense-track">
+        <div class="tear-stub" id="tear-stub" title="点击或下拉撕开">✂ PULL DOWN TO TEAR</div>
+        <div class="scent-card-wrap" id="scent-card-wrap">
+          <div class="scent-card" id="scent-card">
+            <div class="card-time-tint" id="card-time-tint"></div>
+            <div class="card-flower-bg" id="card-flower-bg"></div>
+            <div class="card-inner">
+              <div class="card-meta">
+                <span id="card-no">情绪气味卡 · NO. 0237</span>
+                <span id="card-date">2026.12.16</span>
+              </div>
+              <div class="card-pyramid" id="card-pyramid"></div>
+              <div class="card-poem-box">
+                <p class="card-poem" id="card-poem"></p>
+                <p class="card-author" id="card-author"></p>
+              </div>
+              <div class="card-bottom">
+                <div class="card-stamps" id="card-stamps"></div>
+                <div class="card-sig-block">
+                  <span class="card-sig" id="card-sig">a quiet someone</span>
+                  <span class="wax-seal">Scent</span>
+                </div>
+              </div>
+              <div class="card-foot-note">A MOMENT WORTH KEEPING</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tear-prompt" id="tear-prompt">
+        <div class="tear-hint-text">↓ 向下轻拉，撕下你的气味 · PULL DOWN TO TEAR</div>
+        <button class="pill-btn" id="tear-btn">轻触撕下 · Tear Off</button>
+      </div>
+
+      <div class="card-actions" id="card-actions">
+        <button class="pill-btn primary" id="keep-btn">收藏卡片 · Keep</button>
+        <button class="pill-btn" id="floral-btn">换一枝花底纹</button>
+        <button class="pill-btn" onclick="goChapter(3, '#F2D4D7')">再调一瓶</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER 05: FINALE -->
+  <section id="ch-5" class="chapter" aria-label="结尾">
+    <div class="finale-ring" id="finale-ring"></div>
+    <div class="finale-core">
+      <p class="finale-en">A thing of beauty is a joy for ever.</p>
+      <p class="finale-cn">美的事物是永恒的喜悦。</p>
+      <p class="finale-author">—— 济慈《恩底弥翁》</p>
+      <img class="finale-mascot" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/01_girl/A3_girl_wave.png" alt="小女孩挥手道别" />
+      <button class="pill-btn primary" onclick="goChapter(3, '#F2D4D7')">再调一瓶 · Blend Again</button>
+      <div class="finale-credit">情绪气味台 · The Scent of Moods ｜ Made with OJO by Halcyon</div>
+    </div>
+  </section>
+
+  <!-- FULLSCREEN KEEP CARD MODAL -->
+  <div id="keep-modal" onclick="if(event.target===this) closeKeepModal()">
+    <div id="keep-card-slot"></div>
+    <div class="keep-tip">截图即可收藏这张气味卡 · 点击空白处关闭</div>
+    <button class="pill-btn" onclick="closeKeepModal()">返回</button>
+  </div>
+
+  <!-- INDEX DRAWER -->
+  <div id="index-drawer" onclick="if(event.target===this) toggleIndex(false)">
+    <div style="font-family:var(--font-mono);font-size:11px;letter-spacing:0.22em;color:var(--mist-blue);margin-bottom:8px;">CHAPTER INDEX</div>
+    <button class="idx-item" onclick="jumpFromIndex(1)"><span class="idx-num">01</span><span class="idx-name">开场</span><span class="idx-en">Hello, Scent</span></button>
+    <button class="idx-item" onclick="jumpFromIndex(2)"><span class="idx-num">02</span><span class="idx-name">情绪图鉴</span><span class="idx-en">Twelve Moods</span></button>
+    <button class="idx-item" onclick="jumpFromIndex(3)"><span class="idx-num">03</span><span class="idx-name">调香台</span><span class="idx-en">Blend Your Scent</span></button>
+    <button class="idx-item" onclick="jumpFromIndex(4)"><span class="idx-num">04</span><span class="idx-name">气味卡</span><span class="idx-en">Your Scent Card</span></button>
+    <button class="idx-item" onclick="jumpFromIndex(5)"><span class="idx-num">05</span><span class="idx-name">结尾</span><span class="idx-en">Keep the Scent</span></button>
+    <button class="ghost-link" style="margin-top:12px;" onclick="toggleIndex(false)">CLOSE ×</button>
+  </div>
+
+  <!-- BOTTOM NAVIGATION -->
+  <nav class="bottom-nav">
+    <button class="nav-btn" onclick="toggleIndex(true)">INDEX</button>
+    <div id="nav-counter">01 / 05</div>
+    <div class="nav-arrows">
+      <button class="nav-btn" id="nav-prev" aria-label="上一章">←</button>
+      <button class="nav-btn" id="nav-next" aria-label="下一章">→</button>
+    </div>
+  </nav>
+
+  <script>
+    const BASE = 'https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets';
+    const DATA = {
+      orbitIds: ['M01', 'M02', 'M03', 'M04', 'M05', 'M11'],
+      flowers: [
+        `${BASE}/06_card/G1_forgetmenot.png`,
+        `${BASE}/06_card/G2_cherry.png`,
+        `${BASE}/06_card/G3_lilyvalley.png`,
+        `${BASE}/06_card/G4_daisy.png`,
+        `${BASE}/06_card/G5_tulip.png`,
+        `${BASE}/06_card/G6_lily.png`,
+      ],
+      times: [
+        { id: 'T1', cn: '清晨', note: '佛手柑', tint: '#F7DFE2', img: `${BASE}/03_time/T1_dawn.png` },
+        { id: 'T2', cn: '午后', note: '白桃', tint: '#F5D5C0', img: `${BASE}/03_time/T2_afternoon.png` },
+        { id: 'T3', cn: '黄昏', note: '无花果', tint: '#E5CBE0', img: `${BASE}/03_time/T3_dusk.png` },
+        { id: 'T4', cn: '深夜', note: '香草', tint: '#C9D4EA', img: `${BASE}/03_time/T4_night.png` },
+      ],
+      weathers: [
+        { id: 'W1', cn: '晴', note: '橙花', effect: 'sun', tint: '#F8DFB8', img: `${BASE}/04_weather/W1_sunny.png` },
+        { id: 'W2', cn: '雨', note: '鸢尾、潮湿青苔', effect: 'rain', tint: '#C6D6EA', img: `${BASE}/04_weather/W2_rain.png` },
+        { id: 'W3', cn: '雪', note: '冷冽白花', effect: 'snow', tint: '#E5ECF5', img: `${BASE}/04_weather/W3_snow.png` },
+        { id: 'W4', cn: '雾', note: '白茶', effect: 'fog', tint: '#E2DFEA', img: `${BASE}/04_weather/W4_fog.png` },
+      ],
+      moods: [
+        { id: 'M01', cn: '心动', en: 'Crush', note: '樱花、玫瑰', tint: '#F2D4D7', line: `${BASE}/02_moods/M01_crush_line.png`, color: `${BASE}/02_moods/M01_crush_color.png`, poem: '我要在你身上做春天在樱桃树上做的事。', author: '聂鲁达《二十首情诗和一首绝望的歌》第14首' },
+        { id: 'M02', cn: '开心', en: 'Joy', note: '甜橙、阳光', tint: '#F6DFB0', line: `${BASE}/02_moods/M02_joy_line.png`, color: `${BASE}/02_moods/M02_joy_color.png`, poem: '使生如夏花之绚烂。', author: '泰戈尔《飞鸟集》，郑振铎 译' },
+        { id: 'M03', cn: '安心', en: 'Cozy', note: '牛奶、檀香', tint: '#F1E4D4', line: `${BASE}/02_moods/M03_cozy_line.png`, color: `${BASE}/02_moods/M03_cozy_color.png`, poem: '别忘了，大地乐于感受你的赤足，风儿渴望与你的发丝嬉戏。', author: '纪伯伦《先知·论衣服》' },
+        { id: 'M04', cn: '平静', en: 'Calm', note: '莲花、绿茶', tint: '#DCE6D8', line: `${BASE}/02_moods/M04_calm_line.png`, color: `${BASE}/02_moods/M04_calm_color.png`, poem: '我喜欢你是寂静的，仿佛你消失了一样。', author: '聂鲁达《二十首情诗和一首绝望的歌》第15首' },
+        { id: 'M05', cn: '希望', en: 'Hope', note: '白麝香', tint: '#E5E4EC', line: `${BASE}/02_moods/M05_hope_line.png`, color: `${BASE}/02_moods/M05_hope_color.png`, poem: '希望是长着羽毛的东西，栖息在灵魂里。', author: '艾米莉·狄金森' },
+        { id: 'M06', cn: '新开始', en: 'Fresh Start', note: '雪松、青叶', tint: '#D6E2CE', line: `${BASE}/02_moods/M06_fresh_line.png`, color: `${BASE}/02_moods/M06_fresh_color.png`, poem: '每一个开端都蕴含着魔力，它守护我们，帮助我们生活。', author: '黑塞《阶段》' },
+        { id: 'M07', cn: '想念', en: 'Longing', note: '干花、旧书页', tint: '#F3D6C4', line: `${BASE}/02_moods/M07_longing_line.png`, color: `${BASE}/02_moods/M07_longing_color.png`, poem: '可是只要那时我想起你，挚友，一切损失都挽回，一切悲哀都终止。', author: '莎士比亚《十四行诗》第30首' },
+        { id: 'M08', cn: '孤独', en: 'Lonely', note: '琥珀、香根草', tint: '#D4DBE8', line: `${BASE}/02_moods/M08_lonely_line.png`, color: `${BASE}/02_moods/M08_lonely_color.png`, poem: '没有人认识另一个人，每个人都是孤独的。', author: '黑塞《雾中》' },
+        { id: 'M09', cn: '忧郁', en: 'Blue', note: '雨水、雪松', tint: '#D8D0E4', line: `${BASE}/02_moods/M09_blue_line.png`, color: `${BASE}/02_moods/M09_blue_color.png`, poem: '你的欢乐，就是你去掉面具的悲伤。', author: '纪伯伦《先知·论欢乐与悲伤》' },
+        { id: 'M10', cn: '疲惫', en: 'Tired', note: '薰衣草、洋甘菊', tint: '#E9D6DF', line: `${BASE}/02_moods/M10_tired_line.png`, color: `${BASE}/02_moods/M10_tired_color.png`, poem: '睡眠，它把忧虑的乱丝编织起来。', author: '莎士比亚《麦克白》' },
+        { id: 'M11', cn: '焦虑', en: 'Restless', note: '青草、薄荷', tint: '#DCE4DA', line: `${BASE}/02_moods/M11_restless_line.png`, color: `${BASE}/02_moods/M11_restless_color.png`, poem: '对心中所有未解的事保持耐心，试着去爱那些问题本身。', author: '里尔克《给青年诗人的信》' },
+        { id: 'M12', cn: '烦躁', en: 'Grumpy', note: '粉红胡椒、无花果叶', tint: '#E5D5CE', line: `${BASE}/02_moods/M12_grumpy_line.png`, color: `${BASE}/02_moods/M12_grumpy_color.png`, poem: '你的痛苦，是包裹着你领悟的那层壳正在破裂。', author: '纪伯伦《先知·论痛苦》' },
+      ],
+    };
+
+    const state = {
+      chapter: 1,
+      timeId: 'T2',
+      weatherId: 'W1',
+      moodId: 'M01',
+      userName: '',
+      flowerIdx: Math.floor(Math.random() * DATA.flowers.length),
+      cardNo: String(Math.floor(Math.random() * 8900) + 1000),
+      torn: false,
+      transitioning: false,
+    };
+
+    /* ==================== NAVIGATION ==================== */
+    function goChapter(num, veilColor = '#F2D4D7') {
+      if (num < 1 || num > 5 || state.transitioning) return;
+      if (num === state.chapter && num !== 4) return;
+      state.transitioning = true;
+      const veil = document.getElementById('wc-veil');
+      veil.style.setProperty('--veil-color', veilColor);
+      veil.classList.add('active');
+      setTimeout(() => {
+        document.querySelectorAll('.chapter').forEach(el => el.classList.remove('active'));
+        document.getElementById(`ch-${num}`).classList.add('active');
+        state.chapter = num;
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        updateNav();
+        if (num === 3) syncBlendingUI();
+        if (num === 4) startCardDispense();
+        veil.classList.remove('active');
+        setTimeout(() => { state.transitioning = false; }, 350);
+      }, 360);
+    }
+
+    function updateNav() {
+      document.getElementById('nav-counter').textContent = `${String(state.chapter).padStart(2, '0')} / 05`;
+      document.getElementById('nav-prev').disabled = state.chapter === 1;
+      document.getElementById('nav-next').disabled = state.chapter === 5;
+    }
+    document.getElementById('nav-prev').onclick = () => goChapter(state.chapter - 1);
+    document.getElementById('nav-next').onclick = () => goChapter(state.chapter + 1);
+    window.addEventListener('keydown', (e) => {
+      if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') goChapter(state.chapter + 1);
+      if (e.key === 'ArrowLeft') goChapter(state.chapter - 1);
+      if (e.key === 'Escape') { toggleIndex(false); closeKeepModal(); }
+    });
+
+    function toggleIndex(open) {
+      document.getElementById('index-drawer').classList.toggle('open', open);
+    }
+    function jumpFromIndex(n) {
+      toggleIndex(false);
+      goChapter(n);
+    }
+
+    /* ==================== LIVE CLOCK ==================== */
+    function tickClock() {
+      const d = new Date();
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mm = String(d.getMinutes()).padStart(2, '0');
+      document.getElementById('live-clock').textContent = `此刻 ${hh}:${mm} · 今天，你是什么气味？`;
+    }
+    tickClock();
+    setInterval(tickClock, 15000);
+
+    /* ==================== GLOBAL AMBIENT CANVAS (60fps LIGHTWEIGHT) ==================== */
+    (function initAmbientCanvas() {
+      const canvas = document.getElementById('ambient-canvas');
+      const ctx = canvas.getContext('2d');
+      const colors = ['#8FA8D8', '#F2D4D7', '#F3C9B5', '#DCCFE3', '#B9C4A7'];
+      let w = window.innerWidth, h = window.innerHeight;
+      function resize() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const dots = Array.from({ length: 34 }, () => ({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.8 + 0.9,
+        a: Math.random(),
+        s: (Math.random() * 0.012 + 0.004) * (Math.random() > 0.5 ? 1 : -1),
+        c: colors[Math.floor(Math.random() * colors.length)],
+      }));
+      const trail = [];
+      let lastT = 0;
+      window.addEventListener('mousemove', (e) => {
+        const now = performance.now();
+        if (now - lastT < 28) return;
+        lastT = now;
+        if (trail.length > 28) trail.shift();
+        trail.push({
+          x: e.clientX,
+          y: e.clientY,
+          r: Math.random() * 14 + 12,
+          life: 1,
+          c: colors[Math.floor(Math.random() * 3)],
+        });
+      });
+
+      function loop() {
+        ctx.clearRect(0, 0, w, h);
+        for (const d of dots) {
+          d.a += d.s;
+          if (d.a > 0.85 || d.a < 0.1) d.s *= -1;
+          ctx.globalAlpha = Math.max(0.05, Math.min(0.75, d.a));
+          ctx.fillStyle = d.c;
+          ctx.beginPath();
+          ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        for (let i = trail.length - 1; i >= 0; i--) {
+          const p = trail[i];
+          p.life -= 0.022;
+          if (p.life <= 0) { trail.splice(i, 1); continue; }
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * (1.3 - p.life * 0.3));
+          grad.addColorStop(0, p.c);
+          grad.addColorStop(1, 'rgba(251,246,239,0)');
+          ctx.globalAlpha = p.life * 0.24;
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 1.3, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+    })();
+
+    /* ==================== CHAPTER 01: KAIROS ORBIT ==================== */
+    (function initOrbit() {
+      const box = document.getElementById('orbit-container');
+      const items = DATA.orbitIds.map(id => DATA.moods.find(m => m.id === id)).filter(Boolean);
+      const els = items.map((m) => {
+        const div = document.createElement('div');
+        div.className = 'orbit-item';
+        div.title = `${m.cn} · ${m.en}`;
+        div.innerHTML = `<img src="${m.color}" alt="${m.cn}" draggable="false" />`;
+        div.onclick = () => { state.moodId = m.id; goChapter(3, m.tint); };
+        box.appendChild(div);
+        return div;
+      });
+      let angle = 0, mx = window.innerWidth / 2, my = window.innerHeight / 2;
+      window.addEventListener('mousemove', (e) => { mx = e.clientX; my = e.clientY; });
+      function tick() {
+        if (state.chapter === 1) {
+          angle += 0.0014;
+          const w = window.innerWidth, h = window.innerHeight;
+          const rx = Math.min(w * 0.35, 430);
+          const ry = Math.min(h * 0.28, 235);
+          const cx = w / 2, cy = h / 2 - 24;
+          els.forEach((el, i) => {
+            const a = angle + (i * Math.PI * 2) / els.length;
+            const wob = Math.sin(angle * 3 + i) * 12;
+            const tx = cx + Math.cos(a) * rx + wob;
+            const ty = cy + Math.sin(a) * ry + wob * 0.6;
+            const dx = mx - tx, dy = my - ty;
+            const dist = Math.hypot(dx, dy);
+            const mag = Math.max(0, 180 - dist) / 180;
+            el.style.transform = `translate(${tx + dx * mag * 0.16 - 48}px, ${ty + dy * mag * 0.16 - 48}px)`;
+          });
+        }
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /* ==================== CHAPTER 02: TWELVE MOODS ==================== */
+    (function initAtlas() {
+      const grid = document.getElementById('mood-grid');
+      DATA.moods.forEach((m, idx) => {
+        const cell = document.createElement('div');
+        cell.className = 'mood-cell';
+        cell.innerHTML = `
+          <div class="mood-bloom" style="background:${m.tint}"></div>
+          <div class="mood-top">
+            <span class="mood-name">${m.cn}<span class="mood-en">${m.en}</span></span>
+            <span class="mood-num">[${String(idx + 1).padStart(2, '0')}]</span>
+          </div>
+          <div class="mood-art">
+            <img class="img-line" src="${m.line}" alt="${m.cn}线稿" loading="lazy" />
+            <img class="img-color" src="${m.color}" alt="${m.cn}" loading="lazy" />
+          </div>
+          <div class="mood-info">
+            <div class="mood-note">尾调 · ${m.note}</div>
+            <div class="mood-poem">“${m.poem}”</div>
+          </div>
+        `;
+        const setPos = (clientX, clientY) => {
+          const r = cell.getBoundingClientRect();
+          cell.style.setProperty('--mx', `${((clientX - r.left) / r.width) * 100}%`);
+          cell.style.setProperty('--my', `${((clientY - r.top) / r.height) * 100}%`);
+        };
+        cell.addEventListener('mouseenter', (e) => { setPos(e.clientX, e.clientY); cell.classList.add('lit'); });
+        cell.addEventListener('mousemove', (e) => setPos(e.clientX, e.clientY));
+        cell.addEventListener('mouseleave', () => cell.classList.remove('lit'));
+        cell.addEventListener('click', () => {
+          state.moodId = m.id;
+          goChapter(3, m.tint);
+        });
+        grid.appendChild(cell);
+      });
+    })();
+
+    /* ==================== CHAPTER 03: BLENDING STUDIO ==================== */
+    function triggerDroplet(color) {
+      const d = document.getElementById('droplet');
+      d.style.background = color;
+      d.classList.remove('drop');
+      void d.offsetWidth;
+      d.classList.add('drop');
+      const mascot = document.getElementById('bottle-mascot');
+      mascot.classList.add('hop');
+      setTimeout(() => mascot.classList.remove('hop'), 420);
+    }
+
+    function syncBlendingUI() {
+      const t = DATA.times.find(x => x.id === state.timeId) || DATA.times[1];
+      const w = DATA.weathers.find(x => x.id === state.weatherId) || DATA.weathers[0];
+      const m = DATA.moods.find(x => x.id === state.moodId) || DATA.moods[0];
+      document.querySelectorAll('#time-opts .opt-btn').forEach(b => b.classList.toggle('selected', b.dataset.id === t.id));
+      document.querySelectorAll('#weather-opts .opt-btn').forEach(b => b.classList.toggle('selected', b.dataset.id === w.id));
+      document.querySelectorAll('#mood-opts .opt-btn').forEach(b => b.classList.toggle('selected', b.dataset.id === m.id));
+      document.getElementById('formula-readout').innerHTML =
+        `<span style="white-space:nowrap">前调 <strong>${t.note}</strong></span> · <span style="white-space:nowrap">中调 <strong>${w.note}</strong></span> · <span style="white-space:nowrap">尾调 <strong>${m.note}</strong></span>`;
+    }
+
+    (function initBlending() {
+      const timeBox = document.getElementById('time-opts');
+      DATA.times.forEach(t => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.dataset.id = t.id;
+        b.innerHTML = `<img src="${t.img}" alt="${t.cn}" /><span class="opt-name">${t.cn}</span><span class="opt-note">${t.note}</span>`;
+        b.onclick = () => { state.timeId = t.id; syncBlendingUI(); triggerDroplet(t.tint); };
+        timeBox.appendChild(b);
+      });
+
+      const weatherBox = document.getElementById('weather-opts');
+      DATA.weathers.forEach(w => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.dataset.id = w.id;
+        b.innerHTML = `<img src="${w.img}" alt="${w.cn}" /><span class="opt-name">${w.cn}</span><span class="opt-note">${w.note}</span>`;
+        b.onclick = () => { state.weatherId = w.id; syncBlendingUI(); triggerDroplet(w.tint); };
+        weatherBox.appendChild(b);
+      });
+
+      const moodBox = document.getElementById('mood-opts');
+      DATA.moods.forEach(m => {
+        const b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.dataset.id = m.id;
+        b.innerHTML = `<img src="${m.color}" alt="${m.cn}" /><span class="opt-name">${m.cn}</span>`;
+        b.onclick = () => { state.moodId = m.id; syncBlendingUI(); triggerDroplet(m.tint); };
+        moodBox.appendChild(b);
+      });
+
+      document.getElementById('sig-input').addEventListener('input', (e) => { state.userName = e.target.value; });
+      document.getElementById('blend-btn').onclick = () => {
+        const box = document.getElementById('bottle-box');
+        box.classList.add('shaking');
+        const m = DATA.moods.find(x => x.id === state.moodId) || DATA.moods[0];
+        setTimeout(() => {
+          box.classList.remove('shaking');
+          state.flowerIdx = Math.floor(Math.random() * DATA.flowers.length);
+          state.cardNo = String(Math.floor(Math.random() * 8900) + 1000);
+          goChapter(4, m.tint);
+        }, 620);
+      };
+
+      // Live bottle watercolor & weather particle canvas
+      const canvas = document.getElementById('bottle-canvas');
+      const ctx = canvas.getContext('2d');
+      const particles = Array.from({ length: 30 }, () => ({
+        x: Math.random(), y: Math.random(), s: Math.random() * 1.6 + 0.6, v: Math.random() * 0.012 + 0.005,
+      }));
+      let tAnim = 0;
+      function drawBottle() {
+        if (state.chapter === 3) {
+          const rect = canvas.getBoundingClientRect();
+          if (rect.width > 0 && (canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height))) {
+            canvas.width = Math.round(rect.width);
+            canvas.height = Math.round(rect.height);
+          }
+          const cw = canvas.width, ch = canvas.height;
+          if (cw > 0 && ch > 0) {
+            tAnim += 0.025;
+            ctx.clearRect(0, 0, cw, ch);
+            const t = DATA.times.find(x => x.id === state.timeId) || DATA.times[1];
+            const w = DATA.weathers.find(x => x.id === state.weatherId) || DATA.weathers[0];
+            const m = DATA.moods.find(x => x.id === state.moodId) || DATA.moods[0];
+
+            // Soft layered watercolor waves
+            ctx.globalCompositeOperation = 'multiply';
+            ctx.fillStyle = m.tint;
+            ctx.globalAlpha = 0.82;
+            ctx.beginPath();
+            ctx.moveTo(0, ch * 0.36);
+            for (let x = 0; x <= cw; x += 8) {
+              ctx.lineTo(x, ch * 0.36 + Math.sin(x * 0.04 + tAnim) * 7 + Math.cos(x * 0.02 - tAnim) * 4);
+            }
+            ctx.lineTo(cw, ch); ctx.lineTo(0, ch); ctx.closePath(); ctx.fill();
+
+            ctx.fillStyle = t.tint;
+            ctx.globalAlpha = 0.72;
+            ctx.beginPath();
+            ctx.moveTo(0, ch * 0.56);
+            for (let x = 0; x <= cw; x += 8) {
+              ctx.lineTo(x, ch * 0.56 + Math.cos(x * 0.035 - tAnim * 1.2) * 6);
+            }
+            ctx.lineTo(cw, ch); ctx.lineTo(0, ch); ctx.closePath(); ctx.fill();
+
+            // Weather particles inside bottle
+            ctx.globalCompositeOperation = 'source-over';
+            const eff = w.effect;
+            particles.forEach(p => {
+              if (eff === 'rain') p.y += p.v * 3.2;
+              else if (eff === 'snow') { p.y += p.v * 1.1; p.x += Math.sin(tAnim + p.y * 8) * 0.003; }
+              else if (eff === 'sun') p.y -= p.v * 1.2;
+              else p.x += Math.sin(tAnim * 0.7 + p.y * 10) * 0.004;
+              if (p.y > 1) p.y = 0; if (p.y < 0) p.y = 1;
+              if (p.x > 1) p.x = 0; if (p.x < 0) p.x = 1;
+
+              ctx.beginPath();
+              if (eff === 'rain') {
+                ctx.fillStyle = '#8FA8D8';
+                ctx.globalAlpha = 0.65;
+                ctx.fillRect(p.x * cw, p.y * ch, 1.4, 9 * p.s);
+              } else if (eff === 'snow') {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.globalAlpha = 0.85;
+                ctx.arc(p.x * cw, p.y * ch, p.s * 1.8, 0, Math.PI * 2);
+                ctx.fill();
+              } else if (eff === 'sun') {
+                ctx.fillStyle = '#F7C99E';
+                ctx.globalAlpha = 0.55;
+                ctx.arc(p.x * cw, p.y * ch, p.s * 2.2, 0, Math.PI * 2);
+                ctx.fill();
+              } else {
+                ctx.fillStyle = '#FFFFFF';
+                ctx.globalAlpha = 0.28;
+                ctx.arc(p.x * cw, p.y * ch, p.s * 11, 0, Math.PI * 2);
+                ctx.fill();
+              }
+            });
+            ctx.globalAlpha = 1;
+          }
+        }
+        requestAnimationFrame(drawBottle);
+      }
+      requestAnimationFrame(drawBottle);
+      syncBlendingUI();
+    })();
+
+    /* ==================== CHAPTER 04: DISPENSE + PULL TO TEAR + 3D CARD ==================== */
+    function renderCardFace() {
+      const t = DATA.times.find(x => x.id === state.timeId) || DATA.times[1];
+      const w = DATA.weathers.find(x => x.id === state.weatherId) || DATA.weathers[0];
+      const m = DATA.moods.find(x => x.id === state.moodId) || DATA.moods[0];
+      const today = new Date().toLocaleDateString('en-CA').replace(/-/g, '.');
+
+      document.getElementById('card-no').textContent = `情绪气味卡 · NO. ${state.cardNo}`;
+      document.getElementById('card-date').textContent = today;
+      document.getElementById('card-time-tint').style.background = t.tint;
+      document.getElementById('card-flower-bg').style.backgroundImage = `url(${DATA.flowers[state.flowerIdx]})`;
+      document.getElementById('card-pyramid').innerHTML = `
+        <div class="pyr-row"><span class="pyr-tier">Top · 前调</span><span class="pyr-val">${t.note}<em>${t.cn}</em></span></div>
+        <div class="pyr-row"><span class="pyr-tier">Heart · 中调</span><span class="pyr-val">${w.note}<em>${w.cn}</em></span></div>
+        <div class="pyr-row"><span class="pyr-tier">Base · 尾调</span><span class="pyr-val">${m.note}<em>${m.cn}</em></span></div>
+      `;
+      document.getElementById('card-poem').textContent = `“${m.poem}”`;
+      document.getElementById('card-author').textContent = `—— ${m.author}`;
+      document.getElementById('card-stamps').innerHTML = `<img src="${t.img}" alt="${t.cn}" /><img src="${w.img}" alt="${w.cn}" />`;
+      document.getElementById('card-sig').textContent = state.userName.trim() || 'a quiet someone';
+    }
+
+    let dispenseTimers = [];
+    function startCardDispense() {
+      dispenseTimers.forEach(clearTimeout);
+      dispenseTimers = [];
+      state.torn = false;
+      renderCardFace();
+
+      const track = document.getElementById('dispense-track');
+      const stub = document.getElementById('tear-stub');
+      const wrap = document.getElementById('scent-card-wrap');
+      const prompt = document.getElementById('tear-prompt');
+      const actions = document.getElementById('card-actions');
+
+      stub.classList.remove('torn');
+      wrap.classList.remove('torn');
+      wrap.style.transform = '';
+      prompt.classList.add('hidden');
+      actions.classList.remove('visible');
+      track.style.transition = 'none';
+      track.style.transform = 'translateY(-102%)';
+      void track.offsetWidth;
+      track.style.transition = 'transform 0.17s cubic-bezier(0.22, 1, 0.36, 1)';
+
+      // 7 rhythmic mechanical dispense steps like thermal printer
+      const steps = [-84, -68, -52, -36, -21, -8, 0];
+      steps.forEach((pct, i) => {
+        const tid = setTimeout(() => {
+          track.style.transform = `translateY(${pct}%)`;
+          track.classList.remove('jitter');
+          void track.offsetWidth;
+          track.classList.add('jitter');
+          if (i === steps.length - 1) {
+            setTimeout(() => prompt.classList.remove('hidden'), 180);
+          }
+        }, 120 + i * 195);
+        dispenseTimers.push(tid);
+      });
+    }
+
+    function tearOffCard() {
+      if (state.torn) return;
+      state.torn = true;
+      document.getElementById('tear-stub').classList.add('torn');
+      document.getElementById('scent-card-wrap').classList.add('torn');
+      document.getElementById('scent-card-wrap').style.transform = 'translateY(0) rotate(-0.8deg)';
+      document.getElementById('tear-prompt').classList.add('hidden');
+      setTimeout(() => document.getElementById('card-actions').classList.add('visible'), 220);
+    }
+
+    // Pull-down drag + click fallback + 3D mouse tilt after torn
+    (function initCardGestures() {
+      const wrap = document.getElementById('scent-card-wrap');
+      let dragging = false, startY = 0, dy = 0;
+
+      wrap.addEventListener('pointerdown', (e) => {
+        if (state.torn) return;
+        dragging = true;
+        startY = e.clientY;
+        dy = 0;
+        wrap.setPointerCapture(e.pointerId);
+        wrap.style.transition = 'none';
+      });
+      wrap.addEventListener('pointermove', (e) => {
+        if (!state.torn && dragging) {
+          dy = Math.max(0, Math.min(110, e.clientY - startY));
+          wrap.style.transform = `translateY(${dy * 0.55}px) rotate(${dy * 0.025}deg)`;
+          if (dy > 62) {
+            dragging = false;
+            wrap.style.transition = '';
+            tearOffCard();
+          }
+        } else if (state.torn) {
+          const r = wrap.getBoundingClientRect();
+          const rx = ((e.clientY - r.top) / r.height - 0.5) * -12;
+          const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
+          wrap.style.transition = 'transform 0.12s ease-out';
+          wrap.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`;
+        }
+      });
+      wrap.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        wrap.style.transition = '';
+        if (!state.torn) wrap.style.transform = '';
+      });
+      wrap.addEventListener('mouseleave', () => {
+        if (state.torn) {
+          wrap.style.transition = 'transform 0.45s ease';
+          wrap.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg) rotate(-0.8deg)';
+        }
+      });
+
+      document.getElementById('tear-btn').onclick = tearOffCard;
+      document.getElementById('tear-stub').onclick = tearOffCard;
+      document.getElementById('floral-btn').onclick = () => {
+        state.flowerIdx = (state.flowerIdx + 1) % DATA.flowers.length;
+        const bg = document.getElementById('card-flower-bg');
+        bg.style.opacity = '0';
+        setTimeout(() => {
+          bg.style.backgroundImage = `url(${DATA.flowers[state.flowerIdx]})`;
+          bg.style.opacity = '0.25';
+        }, 200);
+      };
+      document.getElementById('keep-btn').onclick = () => {
+        const clone = document.getElementById('scent-card').cloneNode(true);
+        clone.removeAttribute('id');
+        const slot = document.getElementById('keep-card-slot');
+        slot.innerHTML = '';
+        slot.appendChild(clone);
+        document.getElementById('keep-modal').classList.add('open');
+      };
+    })();
+
+    function closeKeepModal() {
+      document.getElementById('keep-modal').classList.remove('open');
+    }
+
+    /* ==================== CHAPTER 05: FINALE RING ==================== */
+    (function initFinaleRing() {
+      const ring = document.getElementById('finale-ring');
+      DATA.moods.forEach((m, i) => {
+        const a = (i / DATA.moods.length) * Math.PI * 2;
+        const orb = document.createElement('div');
+        orb.className = 'finale-orb';
+        const rPct = 44;
+        orb.style.left = `${50 + Math.cos(a) * rPct}%`;
+        orb.style.top = `${50 + Math.sin(a) * rPct}%`;
+        orb.style.transform = 'translate(-50%, -50%)';
+        orb.innerHTML = `<img src="${m.color}" alt="${m.cn}" loading="lazy" />`;
+        ring.appendChild(orb);
+      });
+    })();
+
+    updateNav();
+  </script>
+</body>
+</html>
