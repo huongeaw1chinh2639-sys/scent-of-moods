@@ -6,7 +6,8 @@
   <title>情绪气味台 · The Scent of Moods</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=IBM+Plex+Mono:wght@400;500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+SC:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=IBM+Plex+Mono:wght@400;500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+SC:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;1,6..96,400;1,6..96,600&family=IBM+Plex+Mono:wght@400;500&family=LXGW+WenKai+TC:wght@400;700&family=Noto+Serif+SC:wght@400;600;700&family=Pinyon+Script&display=swap" rel="stylesheet" /></noscript>
   <style>
     :root {
       --bg-app: #FBF6EF;
@@ -21,11 +22,11 @@
       --sage: #B9C4A7;
       --mist-blue: #8FA8D8;
 
-      --font-display: 'Bodoni Moda', 'Noto Serif SC', serif;
-      --font-cn-display: 'Noto Serif SC', serif;
-      --font-script: 'Pinyon Script', cursive;
-      --font-poem: 'LXGW WenKai TC', 'Noto Serif SC', serif;
-      --font-mono: 'IBM Plex Mono', monospace;
+      --font-display: 'Bodoni Moda', 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+      --font-cn-display: 'Noto Serif SC', 'Songti SC', 'STSong', serif;
+      --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+      --font-poem: 'LXGW WenKai TC', 'Kaiti SC', 'STKaiti', 'KaiTi', 'Noto Serif SC', serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
       --nav-h: 64px;
     }
 
@@ -1007,17 +1008,18 @@
       padding: 16px 18px calc(var(--nav-h) + 18px);
       overflow: hidden;
     }
-    /* French Chantilly embroidered tulle lace mat behind the binder — ultra-soft binder-matched blush */
+    /* French Chantilly embroidered tulle lace mat locked to exact center of album-book-wrap */
     .lace-mat-bg {
       position: absolute;
       left: 50%;
-      top: 46%;
+      top: 50%;
       transform: translate(-50%, -50%);
-      width: min(98vw, 1180px);
-      max-height: 92dvh;
+      width: min(96vw, 1080px);
+      height: 118%;
+      max-height: 82dvh;
       object-fit: contain;
       pointer-events: none;
-      z-index: 2;
+      z-index: 1;
       opacity: 0.30;
       mix-blend-mode: multiply;
     }
@@ -1638,9 +1640,6 @@
 
   <!-- CHAPTER 05: SEAMLESS 3D BLUSH BINDER ALBUM -->
   <section id="ch-5" class="chapter" aria-label="气味卡册">
-    <!-- Ultra-soft binder-matched blush embroidered tulle lace mat -->
-    <img class="lace-mat-bg" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/08_album/H3_lace_mat_v2.png" alt="" />
-
     <div class="album-stage">
       <div class="album-header">
         <div class="sec-tag" style="color:#C28D95;">05 · SCENT ARCHIVE</div>
@@ -1648,7 +1647,9 @@
       </div>
 
       <div class="album-book-wrap">
-        <div class="book-3d" id="book-3d">
+        <!-- Ultra-soft binder-matched blush embroidered tulle lace mat locked to exact binder center -->
+        <img class="lace-mat-bg" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/08_album/H3_lace_mat_v2.png" alt="" />
+        <div class="book-3d" id="book-3d" style="z-index:5;">
           <!-- Open spread underneath -->
           <div class="binder-open" id="binder-open">
             <img class="spread-img" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/08_album/H2_binder_open_v2.png" alt="展开的柔雾粉活页气味卡册" />
@@ -1778,21 +1779,17 @@
     };
 
     const TOTAL_CHAPTERS = 6;
-    const ARCHIVE_KEY = 'scent_of_moods_archive_v1';
-    const STARTER_CARDS = [
-      { cardNo: '0214', date: '2026.12.16', timeId: 'T2', weatherId: 'W1', moodId: 'M01', userName: 'Halcyon', flowerIdx: 1 },
-      { cardNo: '0908', date: '2026.12.16', timeId: 'T1', weatherId: 'W3', moodId: 'M06', userName: 'a quiet someone', flowerIdx: 0 },
-    ];
+    const ARCHIVE_KEY = 'scent_of_moods_archive_v2';
 
     function loadArchive() {
       try {
         const raw = localStorage.getItem(ARCHIVE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed)) return parsed;
         }
       } catch {}
-      return [...STARTER_CARDS];
+      return [];
     }
     function persistArchive(list) {
       try { localStorage.setItem(ARCHIVE_KEY, JSON.stringify(list)); } catch {}
@@ -2366,7 +2363,9 @@
 
     /* ==================== CHAPTER 05: SEAMLESS 3D BLUSH BINDER ALBUM ==================== */
     function prepareAlbumChapter() {
-      document.getElementById('binder-count').textContent = `已收录 ${state.archive.length} 张气味`;
+      document.getElementById('binder-count').textContent = state.archive.length > 0
+        ? `已收录 ${state.archive.length} 张气味`
+        : '尚未收录 · 去调第一瓶';
       state.albumSpread = 0;
       state.binderOpen = false;
       renderAlbumSpread();
