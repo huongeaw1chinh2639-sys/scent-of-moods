@@ -1004,16 +1004,67 @@
     #ch-5 {
       align-items: center;
       justify-content: center;
-      padding: 24px 18px calc(var(--nav-h) + 28px);
-      overflow-x: hidden;
+      padding: 16px 18px calc(var(--nav-h) + 18px);
+      overflow: hidden;
     }
+    /* Delicate vertical scalloped lace borders along far left & right desktop edges */
+    .lace-side-trim {
+      position: absolute;
+      top: 0;
+      bottom: var(--nav-h);
+      width: 44px;
+      pointer-events: none;
+      z-index: 4;
+      opacity: 0.58;
+      background-repeat: repeat-y;
+      background-size: 44px 44px;
+    }
+    .lace-side-trim.left {
+      left: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M0 0 H24 C34 0 38 11 30 22 C38 33 34 44 24 44 H0 Z' fill='%23FFFBF7' fill-opacity='0.78' stroke='%23E8B9BE' stroke-opacity='0.55' stroke-width='1'/%3E%3Ccircle cx='18' cy='11' r='3' fill='none' stroke='%23E8B9BE' stroke-opacity='0.6' stroke-width='0.9'/%3E%3Ccircle cx='18' cy='33' r='3' fill='none' stroke='%23E8B9BE' stroke-opacity='0.6' stroke-width='0.9'/%3E%3Ccircle cx='25' cy='22' r='2.2' fill='%23F2D4D7' fill-opacity='0.6'/%3E%3Ccircle cx='9' cy='22' r='1.5' fill='%23E8B9BE' fill-opacity='0.5'/%3E%3C/svg%3E");
+    }
+    .lace-side-trim.right {
+      right: 0;
+      transform: scaleX(-1);
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cpath d='M0 0 H24 C34 0 38 11 30 22 C38 33 34 44 24 44 H0 Z' fill='%23FFFBF7' fill-opacity='0.78' stroke='%23E8B9BE' stroke-opacity='0.55' stroke-width='1'/%3E%3Ccircle cx='18' cy='11' r='3' fill='none' stroke='%23E8B9BE' stroke-opacity='0.6' stroke-width='0.9'/%3E%3Ccircle cx='18' cy='33' r='3' fill='none' stroke='%23E8B9BE' stroke-opacity='0.6' stroke-width='0.9'/%3E%3Ccircle cx='25' cy='22' r='2.2' fill='%23F2D4D7' fill-opacity='0.6'/%3E%3Ccircle cx='9' cy='22' r='1.5' fill='%23E8B9BE' fill-opacity='0.5'/%3E%3C/svg%3E");
+    }
+    @media (max-width: 760px) { .lace-side-trim { display: none; } }
+
+    /* Soft pressed-flower background shadows in Ch 05 corners */
+    .album-floral-shadow {
+      position: absolute;
+      width: clamp(210px, 24vw, 330px);
+      opacity: 0.2;
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      z-index: 3;
+      filter: blur(0.4px);
+    }
+    .album-floral-shadow.tl { top: 4%; left: 3%; transform: rotate(-12deg); }
+    .album-floral-shadow.br { bottom: calc(var(--nav-h) + 2%); right: 3%; transform: rotate(10deg); }
+
+    /* Dreamy scalloped crochet lace doily mat behind the binder */
+    .lace-doily {
+      position: absolute;
+      width: min(82vw, 620px);
+      height: min(82vw, 620px);
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.72;
+      animation: doilySpin 140s linear infinite;
+      filter: drop-shadow(0 8px 24px rgba(232,185,190,0.2));
+    }
+    @keyframes doilySpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
     .album-stage {
+      position: relative;
+      z-index: 10;
       width: 100%;
       max-width: 960px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 8px;
       perspective: 1800px;
     }
     .album-header {
@@ -1021,7 +1072,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 4px;
+      gap: 2px;
     }
     .album-book-wrap {
       position: relative;
@@ -1029,14 +1080,14 @@
       align-items: center;
       justify-content: center;
       width: 100%;
-      min-height: clamp(350px, 58dvh, 520px);
+      min-height: clamp(310px, 52dvh, 450px);
       perspective: 1800px;
     }
 
     /* Unified 3D book container: closed cover sits over right half of open spread, hinges open seamlessly */
     .book-3d {
       position: relative;
-      width: min(92vw, 720px);
+      width: min(88vw, 650px);
       aspect-ratio: 4 / 3;
       transform-style: preserve-3d;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1621,8 +1672,29 @@
 
   <!-- CHAPTER 05: SEAMLESS 3D BLUSH BINDER ALBUM -->
   <section id="ch-5" class="chapter" aria-label="气味卡册">
-    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/bow_1.png" alt="" style="top:12%;left:10%;width:46px;animation-delay:0.4s;" />
-    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/feather_1.png" alt="" style="bottom:20%;right:9%;width:52px;animation-delay:1.8s;" />
+    <!-- Delicate side lace trims + pressed flower corner shadows -->
+    <div class="lace-side-trim left"></div>
+    <div class="lace-side-trim right"></div>
+    <img class="album-floral-shadow tl" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/06_card/G2_cherry.png" alt="" />
+    <img class="album-floral-shadow br" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/06_card/G3_lilyvalley.png" alt="" />
+
+    <!-- Scalloped crochet lace doily mat behind the binder -->
+    <svg class="lace-doily" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs>
+        <radialGradient id="doilyGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.92" />
+          <stop offset="72%" stop-color="#FBF2F2" stop-opacity="0.65" />
+          <stop offset="100%" stop-color="#F2D4D7" stop-opacity="0.18" />
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="172" fill="url(#doilyGlow)" stroke="#E8B9BE" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 5" />
+      <circle cx="200" cy="200" r="154" fill="none" stroke="#E8B9BE" stroke-opacity="0.38" stroke-width="0.9" />
+      <circle cx="200" cy="200" r="134" fill="none" stroke="#E8B9BE" stroke-opacity="0.32" stroke-width="0.8" stroke-dasharray="2 6" />
+      <g id="doily-petals" stroke="#E5B3B9" stroke-opacity="0.52" fill="#FFFDFB" fill-opacity="0.55" stroke-width="0.9"></g>
+    </svg>
+
+    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/bow_1.png" alt="" style="top:11%;left:11%;width:46px;animation-delay:0.4s;" />
+    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/feather_1.png" alt="" style="bottom:20%;right:10%;width:52px;animation-delay:1.8s;" />
     <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/petal_1.png" alt="" style="top:24%;right:14%;width:28px;animation-delay:2.5s;" />
 
     <div class="album-stage">
@@ -1810,7 +1882,40 @@
         document.getElementById(`ch-${num}`).classList.add('active');
         state.chapter = num;
         window.scrollTo({ top: 0, behavior: 'instant' });
-        updateNav();
+        // Generate crisp 24-scallop crochet lace doily petals inside SVG
+    (function buildLaceDoily() {
+      const g = document.getElementById('doily-petals');
+      if (!g) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const deg = (i * 360) / count;
+        const arch = document.createElementNS(ns, 'path');
+        arch.setAttribute('d', 'M 186 28 Q 200 4 214 28 Q 200 36 186 28 Z');
+        arch.setAttribute('transform', `rotate(${deg} 200 200)`);
+        g.appendChild(arch);
+
+        const eyelet = document.createElementNS(ns, 'circle');
+        eyelet.setAttribute('cx', '200');
+        eyelet.setAttribute('cy', '37');
+        eyelet.setAttribute('r', '3.2');
+        eyelet.setAttribute('fill', '#FBF6EF');
+        eyelet.setAttribute('transform', `rotate(${deg} 200 200)`);
+        g.appendChild(eyelet);
+
+        const innerDot = document.createElementNS(ns, 'circle');
+        innerDot.setAttribute('cx', '200');
+        innerDot.setAttribute('cy', '56');
+        innerDot.setAttribute('r', '1.8');
+        innerDot.setAttribute('fill', '#E8B9BE');
+        innerDot.setAttribute('fill-opacity', '0.5');
+        innerDot.setAttribute('stroke', 'none');
+        innerDot.setAttribute('transform', `rotate(${deg + 7.5} 200 200)`);
+        g.appendChild(innerDot);
+      }
+    })();
+
+    updateNav();
         if (num === 3) syncBlendingUI();
         if (num === 4) startCardDispense();
         if (num === 5) prepareAlbumChapter();
@@ -2480,6 +2585,39 @@
         orb.innerHTML = `<img src="${m.color}" alt="${m.cn}" loading="lazy" />`;
         ring.appendChild(orb);
       });
+    })();
+
+    // Generate crisp 24-scallop crochet lace doily petals inside SVG
+    (function buildLaceDoily() {
+      const g = document.getElementById('doily-petals');
+      if (!g) return;
+      const ns = 'http://www.w3.org/2000/svg';
+      const count = 24;
+      for (let i = 0; i < count; i++) {
+        const deg = (i * 360) / count;
+        const arch = document.createElementNS(ns, 'path');
+        arch.setAttribute('d', 'M 186 28 Q 200 4 214 28 Q 200 36 186 28 Z');
+        arch.setAttribute('transform', `rotate(${deg} 200 200)`);
+        g.appendChild(arch);
+
+        const eyelet = document.createElementNS(ns, 'circle');
+        eyelet.setAttribute('cx', '200');
+        eyelet.setAttribute('cy', '37');
+        eyelet.setAttribute('r', '3.2');
+        eyelet.setAttribute('fill', '#FBF6EF');
+        eyelet.setAttribute('transform', `rotate(${deg} 200 200)`);
+        g.appendChild(eyelet);
+
+        const innerDot = document.createElementNS(ns, 'circle');
+        innerDot.setAttribute('cx', '200');
+        innerDot.setAttribute('cy', '56');
+        innerDot.setAttribute('r', '1.8');
+        innerDot.setAttribute('fill', '#E8B9BE');
+        innerDot.setAttribute('fill-opacity', '0.5');
+        innerDot.setAttribute('stroke', 'none');
+        innerDot.setAttribute('transform', `rotate(${deg + 7.5} 200 200)`);
+        g.appendChild(innerDot);
+      }
     })();
 
     updateNav();
