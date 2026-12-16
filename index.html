@@ -1030,31 +1030,20 @@
     }
     @media (max-width: 760px) { .lace-side-trim { display: none; } }
 
-    /* Soft pressed-flower background shadows in Ch 05 corners */
-    .album-floral-shadow {
+    /* French Chantilly embroidered tulle lace mat behind the binder */
+    .lace-mat-bg {
       position: absolute;
-      width: clamp(210px, 24vw, 330px);
-      opacity: 0.2;
-      mix-blend-mode: multiply;
-      pointer-events: none;
-      z-index: 3;
-      filter: blur(0.4px);
-    }
-    .album-floral-shadow.tl { top: 4%; left: 3%; transform: rotate(-12deg); }
-    .album-floral-shadow.br { bottom: calc(var(--nav-h) + 2%); right: 3%; transform: rotate(10deg); }
-
-    /* Dreamy scalloped crochet lace doily mat behind the binder */
-    .lace-doily {
-      position: absolute;
-      width: min(82vw, 620px);
-      height: min(82vw, 620px);
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: min(96vw, 980px);
+      max-height: 82dvh;
+      object-fit: contain;
       pointer-events: none;
       z-index: 2;
       opacity: 0.72;
-      animation: doilySpin 140s linear infinite;
-      filter: drop-shadow(0 8px 24px rgba(232,185,190,0.2));
+      mix-blend-mode: multiply;
     }
-    @keyframes doilySpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
     .album-stage {
       position: relative;
@@ -1672,30 +1661,10 @@
 
   <!-- CHAPTER 05: SEAMLESS 3D BLUSH BINDER ALBUM -->
   <section id="ch-5" class="chapter" aria-label="气味卡册">
-    <!-- Delicate side lace trims + pressed flower corner shadows -->
+    <!-- Delicate side lace trims + French embroidered tulle lace mat -->
     <div class="lace-side-trim left"></div>
     <div class="lace-side-trim right"></div>
-    <img class="album-floral-shadow tl" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/06_card/G2_cherry.png" alt="" />
-    <img class="album-floral-shadow br" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/06_card/G3_lilyvalley.png" alt="" />
-
-    <!-- Scalloped crochet lace doily mat behind the binder -->
-    <svg class="lace-doily" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <defs>
-        <radialGradient id="doilyGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.92" />
-          <stop offset="72%" stop-color="#FBF2F2" stop-opacity="0.65" />
-          <stop offset="100%" stop-color="#F2D4D7" stop-opacity="0.18" />
-        </radialGradient>
-      </defs>
-      <circle cx="200" cy="200" r="172" fill="url(#doilyGlow)" stroke="#E8B9BE" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="3 5" />
-      <circle cx="200" cy="200" r="154" fill="none" stroke="#E8B9BE" stroke-opacity="0.38" stroke-width="0.9" />
-      <circle cx="200" cy="200" r="134" fill="none" stroke="#E8B9BE" stroke-opacity="0.32" stroke-width="0.8" stroke-dasharray="2 6" />
-      <g id="doily-petals" stroke="#E5B3B9" stroke-opacity="0.52" fill="#FFFDFB" fill-opacity="0.55" stroke-width="0.9"></g>
-    </svg>
-
-    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/bow_1.png" alt="" style="top:11%;left:11%;width:46px;animation-delay:0.4s;" />
-    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/feather_1.png" alt="" style="bottom:20%;right:10%;width:52px;animation-delay:1.8s;" />
-    <img class="sprite-charm" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/07_texture/sprites/petal_1.png" alt="" style="top:24%;right:14%;width:28px;animation-delay:2.5s;" />
+    <img class="lace-mat-bg" src="https://huongeaw1chinh2639-sys.github.io/scent-of-moods-assets/08_album/H3_lace_mat.jpg" alt="" />
 
     <div class="album-stage">
       <div class="album-header">
@@ -1882,40 +1851,7 @@
         document.getElementById(`ch-${num}`).classList.add('active');
         state.chapter = num;
         window.scrollTo({ top: 0, behavior: 'instant' });
-        // Generate crisp 24-scallop crochet lace doily petals inside SVG
-    (function buildLaceDoily() {
-      const g = document.getElementById('doily-petals');
-      if (!g) return;
-      const ns = 'http://www.w3.org/2000/svg';
-      const count = 24;
-      for (let i = 0; i < count; i++) {
-        const deg = (i * 360) / count;
-        const arch = document.createElementNS(ns, 'path');
-        arch.setAttribute('d', 'M 186 28 Q 200 4 214 28 Q 200 36 186 28 Z');
-        arch.setAttribute('transform', `rotate(${deg} 200 200)`);
-        g.appendChild(arch);
-
-        const eyelet = document.createElementNS(ns, 'circle');
-        eyelet.setAttribute('cx', '200');
-        eyelet.setAttribute('cy', '37');
-        eyelet.setAttribute('r', '3.2');
-        eyelet.setAttribute('fill', '#FBF6EF');
-        eyelet.setAttribute('transform', `rotate(${deg} 200 200)`);
-        g.appendChild(eyelet);
-
-        const innerDot = document.createElementNS(ns, 'circle');
-        innerDot.setAttribute('cx', '200');
-        innerDot.setAttribute('cy', '56');
-        innerDot.setAttribute('r', '1.8');
-        innerDot.setAttribute('fill', '#E8B9BE');
-        innerDot.setAttribute('fill-opacity', '0.5');
-        innerDot.setAttribute('stroke', 'none');
-        innerDot.setAttribute('transform', `rotate(${deg + 7.5} 200 200)`);
-        g.appendChild(innerDot);
-      }
-    })();
-
-    updateNav();
+        updateNav();
         if (num === 3) syncBlendingUI();
         if (num === 4) startCardDispense();
         if (num === 5) prepareAlbumChapter();
@@ -2275,6 +2211,7 @@
         `${BASE}/06_card/E1_cardstock.png`,
         `${BASE}/08_album/H1_binder_cover_v2.png`,
         `${BASE}/08_album/H2_binder_open_v2.png`,
+        `${BASE}/08_album/H3_lace_mat.jpg`,
         ...DATA.flowers,
       ].forEach(url => {
         const im = new Image();
@@ -2585,39 +2522,6 @@
         orb.innerHTML = `<img src="${m.color}" alt="${m.cn}" loading="lazy" />`;
         ring.appendChild(orb);
       });
-    })();
-
-    // Generate crisp 24-scallop crochet lace doily petals inside SVG
-    (function buildLaceDoily() {
-      const g = document.getElementById('doily-petals');
-      if (!g) return;
-      const ns = 'http://www.w3.org/2000/svg';
-      const count = 24;
-      for (let i = 0; i < count; i++) {
-        const deg = (i * 360) / count;
-        const arch = document.createElementNS(ns, 'path');
-        arch.setAttribute('d', 'M 186 28 Q 200 4 214 28 Q 200 36 186 28 Z');
-        arch.setAttribute('transform', `rotate(${deg} 200 200)`);
-        g.appendChild(arch);
-
-        const eyelet = document.createElementNS(ns, 'circle');
-        eyelet.setAttribute('cx', '200');
-        eyelet.setAttribute('cy', '37');
-        eyelet.setAttribute('r', '3.2');
-        eyelet.setAttribute('fill', '#FBF6EF');
-        eyelet.setAttribute('transform', `rotate(${deg} 200 200)`);
-        g.appendChild(eyelet);
-
-        const innerDot = document.createElementNS(ns, 'circle');
-        innerDot.setAttribute('cx', '200');
-        innerDot.setAttribute('cy', '56');
-        innerDot.setAttribute('r', '1.8');
-        innerDot.setAttribute('fill', '#E8B9BE');
-        innerDot.setAttribute('fill-opacity', '0.5');
-        innerDot.setAttribute('stroke', 'none');
-        innerDot.setAttribute('transform', `rotate(${deg + 7.5} 200 200)`);
-        g.appendChild(innerDot);
-      }
     })();
 
     updateNav();
