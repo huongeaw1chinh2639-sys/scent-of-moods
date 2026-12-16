@@ -1034,14 +1034,14 @@
     .lace-mat-bg {
       position: absolute;
       left: 50%;
-      top: 50%;
+      top: 46%;
       transform: translate(-50%, -50%);
-      width: min(96vw, 980px);
-      max-height: 82dvh;
+      width: min(98vw, 1180px);
+      max-height: 92dvh;
       object-fit: contain;
       pointer-events: none;
       z-index: 2;
-      opacity: 0.72;
+      opacity: 0.46;
       mix-blend-mode: multiply;
     }
 
@@ -1073,14 +1073,14 @@
       perspective: 1800px;
     }
 
-    /* Unified 3D book container: closed cover sits over right half of open spread, hinges open seamlessly */
+    /* Unified 3D book container: closed cover sits over right half (left:50%, width:50% -> center 75%), translateX(-25%) locks exact 50% center axis */
     .book-3d {
       position: relative;
       width: min(88vw, 650px);
       aspect-ratio: 4 / 3;
       transform-style: preserve-3d;
       transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
-      transform: translateX(-22%);
+      transform: translateX(-25%);
     }
     .book-3d.is-open {
       transform: translateX(0%);
@@ -1109,14 +1109,14 @@
       pointer-events: none;
     }
 
-    /* Hinged 3D Front Cover aligned to the center spine (left: 47% -> right half) */
+    /* Hinged 3D Front Cover aligned strictly to center spine (left: 50%, width: 50%) */
     .binder-closed {
       position: absolute;
       top: 4%;
-      left: 46%;
+      left: 50%;
       width: 50%;
       height: 92%;
-      transform-origin: 8% 50%;
+      transform-origin: 6% 50%;
       transform-style: preserve-3d;
       cursor: pointer;
       z-index: 12;
@@ -1141,7 +1141,7 @@
     }
     .binder-cover-overlay {
       position: absolute;
-      inset: 22% 16% 24% 22%;
+      inset: 20% 17% 22% 17%;
       display: flex;
       flex-direction: column;
       align-items: center;
