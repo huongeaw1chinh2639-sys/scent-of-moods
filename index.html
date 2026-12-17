@@ -358,6 +358,101 @@
       gap: clamp(14px, 2vw, 26px);
     }
     @media (max-width: 960px) { .mood-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    /* ==================== PRIVATE HALCYON ANALYTICS MODAL (CH 06 ONLY) ==================== */
+    #stats-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(251,246,239,0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #stats-modal.open { display: flex; }
+    .stats-box {
+      width: min(94vw, 680px);
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: #FFFDF9;
+      border: 1px solid rgba(232,185,190,0.65);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 24px 48px rgba(135,96,102,0.16);
+      color: var(--ink);
+    }
+    .stats-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(232,185,190,0.45);
+      margin-bottom: 18px;
+    }
+    .stats-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) { .stats-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-card {
+      background: rgba(251,246,239,0.85);
+      border: 1px solid rgba(232,185,190,0.4);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .kpi-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    .stats-sec-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #B47E87;
+      margin: 16px 0 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .bar-list { display: flex; flex-direction: column; gap: 7px; }
+    .bar-row { display: grid; grid-template-columns: 78px 1fr 42px; align-items: center; gap: 10px; font-size: 12px; }
+    .bar-track { height: 8px; border-radius: 99px; background: rgba(242,212,215,0.28); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #E8B9BE, #D99AA2); transition: width 0.45s ease; }
+    .stats-tw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    @media (max-width: 600px) { .stats-tw-grid { grid-template-columns: 1fr; } }
+    .pass-gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 10px;
+      text-align: center;
+    }
+    .pass-input {
+      background: #FBF6EF;
+      border: 1px solid rgba(232,185,190,0.8);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink);
+      text-align: center;
+      outline: none;
+      width: 220px;
+    }
+
     @media (max-width: 640px) { .mood-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .mood-cell {
@@ -1489,6 +1584,101 @@
     .idx-name { font-size: 17px; }
     .idx-en { font-family: var(--font-display); font-style: italic; font-size: 13px; color: var(--ink-muted); }
 
+    /* ==================== PRIVATE HALCYON ANALYTICS MODAL (CH 06 ONLY) ==================== */
+    #stats-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(251,246,239,0.92);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    #stats-modal.open { display: flex; }
+    .stats-box {
+      width: min(94vw, 680px);
+      max-height: 86dvh;
+      overflow-y: auto;
+      background: #FFFDF9;
+      border: 1px solid rgba(232,185,190,0.65);
+      border-radius: 18px;
+      padding: 24px 26px;
+      box-shadow: 0 24px 48px rgba(135,96,102,0.16);
+      color: var(--ink);
+    }
+    .stats-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(232,185,190,0.45);
+      margin-bottom: 18px;
+    }
+    .stats-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 600px) { .stats-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .kpi-card {
+      background: rgba(251,246,239,0.85);
+      border: 1px solid rgba(232,185,190,0.4);
+      border-radius: 12px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-family: var(--font-display);
+      font-size: 26px;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .kpi-lbl {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      letter-spacing: 0.08em;
+      margin-top: 4px;
+    }
+    .stats-sec-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: #B47E87;
+      margin: 16px 0 10px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .bar-list { display: flex; flex-direction: column; gap: 7px; }
+    .bar-row { display: grid; grid-template-columns: 78px 1fr 42px; align-items: center; gap: 10px; font-size: 12px; }
+    .bar-track { height: 8px; border-radius: 99px; background: rgba(242,212,215,0.28); overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #E8B9BE, #D99AA2); transition: width 0.45s ease; }
+    .stats-tw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 8px; }
+    @media (max-width: 600px) { .stats-tw-grid { grid-template-columns: 1fr; } }
+    .pass-gate {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 20px 10px;
+      text-align: center;
+    }
+    .pass-input {
+      background: #FBF6EF;
+      border: 1px solid rgba(232,185,190,0.8);
+      border-radius: 999px;
+      padding: 10px 18px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--ink);
+      text-align: center;
+      outline: none;
+      width: 220px;
+    }
+
     @media (max-width: 640px) {
       .open-mascot { width: 84px; bottom: calc(var(--nav-h) + 8px); left: 12px; }
       .open-epigraph { max-width: 210px; bottom: calc(var(--nav-h) + 12px); right: 14px; }
@@ -1702,7 +1892,7 @@
         <button class="pill-btn primary" onclick="goChapter(5, '#E5CBE0')">翻看气味卡册</button>
         <button class="pill-btn" onclick="goChapter(3, '#F2D4D7')">再调一瓶 · Blend Again</button>
       </div>
-      <div class="finale-credit">情绪气味台 · The Scent of Moods ｜ Made with OJO by Halcyon</div>
+      <div class="finale-credit">情绪气味台 · The Scent of Moods ｜ Made with OJO by <span id="halcyon-secret-trigger" style="cursor:default;user-select:none;">Halcyon</span></div>
     </div>
   </section>
 
@@ -1713,6 +1903,53 @@
     <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;">
       <button class="pill-btn primary" id="keep-go-album" onclick="closeKeepModal(); goChapter(5, '#DCCFE3')">打开气味卡册 →</button>
       <button class="pill-btn" onclick="closeKeepModal()">返回</button>
+    </div>
+  </div>
+
+  <!-- PRIVATE HALCYON ANALYTICS MODAL -->
+  <div id="stats-modal" onclick="if(event.target===this) closeStatsModal()">
+    <div class="stats-box">
+      <div class="stats-head">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:10px;letter-spacing:0.18em;color:#C28D95;">PRIVATE CREATOR ANALYTICS</div>
+          <div style="font-size:18px;font-weight:700;margin-top:2px;">情绪气味台 · 专属数据面板</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button class="pill-btn" id="stats-refresh-btn" style="padding:6px 14px;font-size:12px;display:none;" onclick="loadStatsDashboard()">刷新</button>
+          <button class="pill-btn" style="padding:6px 14px;font-size:12px;" onclick="closeStatsModal()">关闭</button>
+        </div>
+      </div>
+
+      <div id="stats-gate" class="pass-gate">
+        <div style="font-size:13px;color:var(--ink-muted);">仅对创作者 Halcyon 开放，请输入专属口令</div>
+        <input id="stats-pass-input" class="pass-input" type="password" placeholder="输入口令" onkeydown="if(event.key==='Enter') unlockStats()" />
+        <div id="stats-pass-err" style="font-size:12px;color:#C46A74;min-height:16px;"></div>
+        <button class="pill-btn primary" onclick="unlockStats()">解锁数据面板</button>
+      </div>
+
+      <div id="stats-body" style="display:none;">
+        <div class="stats-kpis">
+          <div class="kpi-card"><div class="kpi-val" id="kpi-pv">-</div><div class="kpi-lbl">总打开次数 PV</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpi-uv">-</div><div class="kpi-lbl">独立访客 UV</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpi-blend">-</div><div class="kpi-lbl">累计调香次数</div></div>
+          <div class="kpi-card"><div class="kpi-val" id="kpi-kinds">-</div><div class="kpi-lbl">已调出情绪香种</div></div>
+        </div>
+        <div style="font-size:12px;color:var(--ink-muted);margin-bottom:10px;" id="stats-keep-line">累计收入个人卡册：- 次</div>
+
+        <div class="stats-sec-title"><span>12 种情绪香调分布</span><span id="stats-mood-total"></span></div>
+        <div class="bar-list" id="stats-mood-bars"></div>
+
+        <div class="stats-tw-grid">
+          <div>
+            <div class="stats-sec-title"><span>时刻偏好（前调）</span></div>
+            <div class="bar-list" id="stats-time-bars"></div>
+          </div>
+          <div>
+            <div class="stats-sec-title"><span>天气偏好（中调）</span></div>
+            <div class="bar-list" id="stats-weather-bars"></div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1823,7 +2060,139 @@
         document.getElementById(`ch-${num}`).classList.add('active');
         state.chapter = num;
         window.scrollTo({ top: 0, behavior: 'instant' });
-        updateNav();
+        /* ==================== GLOBAL REAL-TIME ANALYTICS & PRIVATE HALCYON PANEL ==================== */
+    const STATS_NS = 'halcyon-scent-of-moods-prod-v1';
+    const STATS_PASS = 'halcyon2026';
+    const STATS_UNLOCK_KEY = 'scent_halcyon_stats_unlocked_v1';
+
+    function hitCounter(key) {
+      try {
+        fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NS}/${key}`, { mode: 'cors' }).catch(() => {});
+      } catch {}
+    }
+    async function getCounter(key) {
+      try {
+        const r = await fetch(`https://abacus.jasoncameron.dev/get/${STATS_NS}/${key}`, { mode: 'cors' });
+        if (!r.ok) return 0;
+        const j = await r.json();
+        return typeof j.value === 'number' ? j.value : 0;
+      } catch {
+        return 0;
+      }
+    }
+    function trackBlendEvent(timeId, weatherId, moodId) {
+      hitCounter('blend_total');
+      if (timeId) hitCounter(`time_${timeId}`);
+      if (weatherId) hitCounter(`weather_${weatherId}`);
+      if (moodId) hitCounter(`mood_${moodId}`);
+    }
+
+    // Track PV & unique UV silently on page load
+    (function trackPageVisit() {
+      hitCounter('pv');
+      try {
+        if (!localStorage.getItem('scent_uv_counted_v1')) {
+          localStorage.setItem('scent_uv_counted_v1', '1');
+          hitCounter('uv');
+        }
+      } catch {}
+    })();
+
+    // Secret 5-tap trigger on "Halcyon" in Chapter 06 footer
+    (function initSecretTrigger() {
+      const el = document.getElementById('halcyon-secret-trigger');
+      if (!el) return;
+      let taps = 0, timer = null;
+      el.addEventListener('click', () => {
+        taps++;
+        clearTimeout(timer);
+        timer = setTimeout(() => { taps = 0; }, 2200);
+        if (taps >= 5) {
+          taps = 0;
+          openStatsModal();
+        }
+      });
+    })();
+
+    function openStatsModal() {
+      const modal = document.getElementById('stats-modal');
+      modal.classList.add('open');
+      document.getElementById('stats-pass-err').textContent = '';
+      let unlocked = false;
+      try { unlocked = sessionStorage.getItem(STATS_UNLOCK_KEY) === '1'; } catch {}
+      if (unlocked) {
+        showStatsBody();
+      } else {
+        document.getElementById('stats-gate').style.display = 'flex';
+        document.getElementById('stats-body').style.display = 'none';
+        document.getElementById('stats-refresh-btn').style.display = 'none';
+        document.getElementById('stats-pass-input').value = '';
+        setTimeout(() => document.getElementById('stats-pass-input').focus(), 80);
+      }
+    }
+    function closeStatsModal() {
+      document.getElementById('stats-modal').classList.remove('open');
+    }
+    function unlockStats() {
+      const val = (document.getElementById('stats-pass-input').value || '').trim();
+      if (val === STATS_PASS) {
+        try { sessionStorage.setItem(STATS_UNLOCK_KEY, '1'); } catch {}
+        showStatsBody();
+      } else {
+        document.getElementById('stats-pass-err').textContent = '口令不正确，请重试';
+      }
+    }
+    function showStatsBody() {
+      document.getElementById('stats-gate').style.display = 'none';
+      document.getElementById('stats-body').style.display = 'block';
+      document.getElementById('stats-refresh-btn').style.display = 'inline-flex';
+      loadStatsDashboard();
+    }
+
+    async function loadStatsDashboard() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setTxt('kpi-pv', '…'); setTxt('kpi-uv', '…'); setTxt('kpi-blend', '…'); setTxt('kpi-kinds', '…');
+
+      const [pv, uv, blend, keep, ...rest] = await Promise.all([
+        getCounter('pv'),
+        getCounter('uv'),
+        getCounter('blend_total'),
+        getCounter('keep_total'),
+        ...DATA.moods.map(m => getCounter(`mood_${m.id}`)),
+        ...DATA.times.map(t => getCounter(`time_${t.id}`)),
+        ...DATA.weathers.map(w => getCounter(`weather_${w.id}`)),
+      ]);
+
+      const moodCounts = rest.slice(0, DATA.moods.length);
+      const timeCounts = rest.slice(DATA.moods.length, DATA.moods.length + DATA.times.length);
+      const weatherCounts = rest.slice(DATA.moods.length + DATA.times.length);
+      const unlockedKinds = moodCounts.filter(c => c > 0).length;
+
+      setTxt('kpi-pv', pv);
+      setTxt('kpi-uv', uv);
+      setTxt('kpi-blend', blend);
+      setTxt('kpi-kinds', `${unlockedKinds} / ${DATA.moods.length}`);
+      setTxt('stats-keep-line', `累计收入个人卡册：${keep} 次（实时汇总全站所有访客）`);
+
+      const renderBars = (containerId, items) => {
+        const box = document.getElementById(containerId);
+        const maxVal = Math.max(1, ...items.map(x => x.val));
+        box.innerHTML = items.map(x => `
+          <div class="bar-row">
+            <span>${x.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val / maxVal) * 100)}%"></div></div>
+            <span style="text-align:right;font-family:var(--font-mono);color:var(--ink-muted);">${x.val}</span>
+          </div>
+        `).join('');
+      };
+
+      const moodItems = DATA.moods.map((m, i) => ({ label: m.cn, val: moodCounts[i] })).sort((a, b) => b.val - a.val);
+      renderBars('stats-mood-bars', moodItems);
+      renderBars('stats-time-bars', DATA.times.map((t, i) => ({ label: t.cn, val: timeCounts[i] })));
+      renderBars('stats-weather-bars', DATA.weathers.map((w, i) => ({ label: w.cn, val: weatherCounts[i] })));
+    }
+
+    updateNav();
         if (num === 3) syncBlendingUI();
         if (num === 4) startCardDispense();
         if (num === 5) prepareAlbumChapter();
@@ -2066,6 +2435,7 @@
           box.classList.remove('shaking');
           state.flowerIdx = Math.floor(Math.random() * DATA.flowers.length);
           state.cardNo = String(Math.floor(Math.random() * 8900) + 1000);
+          trackBlendEvent(state.timeId, state.weatherId, state.moodId);
           goChapter(4, m.tint);
         }, 620);
       };
@@ -2311,6 +2681,7 @@
         state.archive[existsIdx] = entry;
       } else {
         state.archive.unshift(entry);
+        hitCounter('keep_total');
       }
       persistArchive(state.archive);
     }
@@ -2497,6 +2868,138 @@
         ring.appendChild(orb);
       });
     })();
+
+    /* ==================== GLOBAL REAL-TIME ANALYTICS & PRIVATE HALCYON PANEL ==================== */
+    const STATS_NS = 'halcyon-scent-of-moods-prod-v1';
+    const STATS_PASS = 'halcyon2026';
+    const STATS_UNLOCK_KEY = 'scent_halcyon_stats_unlocked_v1';
+
+    function hitCounter(key) {
+      try {
+        fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NS}/${key}`, { mode: 'cors' }).catch(() => {});
+      } catch {}
+    }
+    async function getCounter(key) {
+      try {
+        const r = await fetch(`https://abacus.jasoncameron.dev/get/${STATS_NS}/${key}`, { mode: 'cors' });
+        if (!r.ok) return 0;
+        const j = await r.json();
+        return typeof j.value === 'number' ? j.value : 0;
+      } catch {
+        return 0;
+      }
+    }
+    function trackBlendEvent(timeId, weatherId, moodId) {
+      hitCounter('blend_total');
+      if (timeId) hitCounter(`time_${timeId}`);
+      if (weatherId) hitCounter(`weather_${weatherId}`);
+      if (moodId) hitCounter(`mood_${moodId}`);
+    }
+
+    // Track PV & unique UV silently on page load
+    (function trackPageVisit() {
+      hitCounter('pv');
+      try {
+        if (!localStorage.getItem('scent_uv_counted_v1')) {
+          localStorage.setItem('scent_uv_counted_v1', '1');
+          hitCounter('uv');
+        }
+      } catch {}
+    })();
+
+    // Secret 5-tap trigger on "Halcyon" in Chapter 06 footer
+    (function initSecretTrigger() {
+      const el = document.getElementById('halcyon-secret-trigger');
+      if (!el) return;
+      let taps = 0, timer = null;
+      el.addEventListener('click', () => {
+        taps++;
+        clearTimeout(timer);
+        timer = setTimeout(() => { taps = 0; }, 2200);
+        if (taps >= 5) {
+          taps = 0;
+          openStatsModal();
+        }
+      });
+    })();
+
+    function openStatsModal() {
+      const modal = document.getElementById('stats-modal');
+      modal.classList.add('open');
+      document.getElementById('stats-pass-err').textContent = '';
+      let unlocked = false;
+      try { unlocked = sessionStorage.getItem(STATS_UNLOCK_KEY) === '1'; } catch {}
+      if (unlocked) {
+        showStatsBody();
+      } else {
+        document.getElementById('stats-gate').style.display = 'flex';
+        document.getElementById('stats-body').style.display = 'none';
+        document.getElementById('stats-refresh-btn').style.display = 'none';
+        document.getElementById('stats-pass-input').value = '';
+        setTimeout(() => document.getElementById('stats-pass-input').focus(), 80);
+      }
+    }
+    function closeStatsModal() {
+      document.getElementById('stats-modal').classList.remove('open');
+    }
+    function unlockStats() {
+      const val = (document.getElementById('stats-pass-input').value || '').trim();
+      if (val === STATS_PASS) {
+        try { sessionStorage.setItem(STATS_UNLOCK_KEY, '1'); } catch {}
+        showStatsBody();
+      } else {
+        document.getElementById('stats-pass-err').textContent = '口令不正确，请重试';
+      }
+    }
+    function showStatsBody() {
+      document.getElementById('stats-gate').style.display = 'none';
+      document.getElementById('stats-body').style.display = 'block';
+      document.getElementById('stats-refresh-btn').style.display = 'inline-flex';
+      loadStatsDashboard();
+    }
+
+    async function loadStatsDashboard() {
+      const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      setTxt('kpi-pv', '…'); setTxt('kpi-uv', '…'); setTxt('kpi-blend', '…'); setTxt('kpi-kinds', '…');
+
+      const [pv, uv, blend, keep, ...rest] = await Promise.all([
+        getCounter('pv'),
+        getCounter('uv'),
+        getCounter('blend_total'),
+        getCounter('keep_total'),
+        ...DATA.moods.map(m => getCounter(`mood_${m.id}`)),
+        ...DATA.times.map(t => getCounter(`time_${t.id}`)),
+        ...DATA.weathers.map(w => getCounter(`weather_${w.id}`)),
+      ]);
+
+      const moodCounts = rest.slice(0, DATA.moods.length);
+      const timeCounts = rest.slice(DATA.moods.length, DATA.moods.length + DATA.times.length);
+      const weatherCounts = rest.slice(DATA.moods.length + DATA.times.length);
+      const unlockedKinds = moodCounts.filter(c => c > 0).length;
+
+      setTxt('kpi-pv', pv);
+      setTxt('kpi-uv', uv);
+      setTxt('kpi-blend', blend);
+      setTxt('kpi-kinds', `${unlockedKinds} / ${DATA.moods.length}`);
+      setTxt('stats-keep-line', `累计收入个人卡册：${keep} 次（实时汇总全站所有访客）`);
+
+      const renderBars = (containerId, items) => {
+        const box = document.getElementById(containerId);
+        const maxVal = Math.max(1, ...items.map(x => x.val));
+        box.innerHTML = items.map(x => `
+          <div class="bar-row">
+            <span>${x.label}</span>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round((x.val / maxVal) * 100)}%"></div></div>
+            <span style="text-align:right;font-family:var(--font-mono);color:var(--ink-muted);">${x.val}</span>
+          </div>
+        `).join('');
+      };
+
+      const moodItems = DATA.moods.map((m, i) => ({ label: m.cn, val: moodCounts[i] })).sort((a, b) => b.val - a.val);
+      renderBars('stats-mood-bars', moodItems);
+      renderBars('stats-time-bars', DATA.times.map((t, i) => ({ label: t.cn, val: timeCounts[i] })));
+      renderBars('stats-weather-bars', DATA.weathers.map((w, i) => ({ label: w.cn, val: weatherCounts[i] })));
+    }
 
     updateNav();
   </script>
