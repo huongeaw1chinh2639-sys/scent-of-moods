@@ -2067,18 +2067,35 @@
 
     function hitCounter(key) {
       try {
-        fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NS}/${key}`, { mode: 'cors' }).catch(() => {});
+        fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NS}/${key}`, { mode: 'cors', cache: 'no-store' }).catch(() => {});
       } catch {}
     }
-    async function getCounter(key) {
+    async function getCounter(key, retry = 1) {
       try {
-        const r = await fetch(`https://abacus.jasoncameron.dev/get/${STATS_NS}/${key}`, { mode: 'cors' });
-        if (!r.ok) return 0;
+        const r = await fetch(`https://abacus.jasoncameron.dev/get/${STATS_NS}/${key}`, { mode: 'cors', cache: 'no-store' });
+        if (r.status === 404) return { ok: true, val: 0 };
+        if (r.status === 429 && retry > 0) {
+          await new Promise(res => setTimeout(res, 650));
+          return getCounter(key, retry - 1);
+        }
+        if (!r.ok) return { ok: false, val: 0 };
         const j = await r.json();
-        return typeof j.value === 'number' ? j.value : 0;
+        return { ok: true, val: typeof j.value === 'number' ? j.value : 0 };
       } catch {
-        return 0;
+        return { ok: false, val: 0 };
       }
+    }
+    async function fetchKeysThrottled(keys, batchSize = 4, delayMs = 180) {
+      const results = [];
+      for (let i = 0; i < keys.length; i += batchSize) {
+        const chunk = keys.slice(i, i + batchSize);
+        const res = await Promise.all(chunk.map(k => getCounter(k)));
+        results.push(...res);
+        if (i + batchSize < keys.length) {
+          await new Promise(r => setTimeout(r, delayMs));
+        }
+      }
+      return results;
     }
     function trackBlendEvent(timeId, weatherId, moodId) {
       hitCounter('blend_total');
@@ -2087,13 +2104,13 @@
       if (moodId) hitCounter(`mood_${moodId}`);
     }
 
-    // Track PV & unique UV silently on page load
+    // Track PV & unique UV silently on page load (keys >= 3 chars required by Abacus!)
     (function trackPageVisit() {
-      hitCounter('pv');
+      hitCounter('page_views');
       try {
-        if (!localStorage.getItem('scent_uv_counted_v1')) {
-          localStorage.setItem('scent_uv_counted_v1', '1');
-          hitCounter('uv');
+        if (!localStorage.getItem('scent_uv_counted_v2')) {
+          localStorage.setItem('scent_uv_counted_v2', '1');
+          hitCounter('unique_visitors');
         }
       } catch {}
     })();
@@ -2152,27 +2169,37 @@
     async function loadStatsDashboard() {
       const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
       setTxt('kpi-pv', '…'); setTxt('kpi-uv', '…'); setTxt('kpi-blend', '…'); setTxt('kpi-kinds', '…');
+      setTxt('stats-keep-line', '正在同步全站实时数据…');
 
-      const [pv, uv, blend, keep, ...rest] = await Promise.all([
-        getCounter('pv'),
-        getCounter('uv'),
+      // Step 1: Load 4 core KPIs first so numbers show up immediately without burst rate-limit
+      const [pvR, uvR, blendR, keepR] = await Promise.all([
+        getCounter('page_views'),
+        getCounter('unique_visitors'),
         getCounter('blend_total'),
         getCounter('keep_total'),
-        ...DATA.moods.map(m => getCounter(`mood_${m.id}`)),
-        ...DATA.times.map(t => getCounter(`time_${t.id}`)),
-        ...DATA.weathers.map(w => getCounter(`weather_${w.id}`)),
       ]);
 
-      const moodCounts = rest.slice(0, DATA.moods.length);
-      const timeCounts = rest.slice(DATA.moods.length, DATA.moods.length + DATA.times.length);
-      const weatherCounts = rest.slice(DATA.moods.length + DATA.times.length);
+      const anyOk = pvR.ok || uvR.ok || blendR.ok || keepR.ok;
+      setTxt('kpi-pv', pvR.val);
+      setTxt('kpi-uv', uvR.val);
+      setTxt('kpi-blend', blendR.val);
+      setTxt('stats-keep-line', anyOk
+        ? `累计收入个人卡册：${keepR.val} 次（实时汇总全站所有访客）`
+        : '⚠️ 当前网络暂时无法连接统计服务器（请切换网络或点右上角刷新重试）');
+
+      // Step 2: Load 12 moods + 4 times + 4 weathers gently in small batches
+      const detailKeys = [
+        ...DATA.moods.map(m => `mood_${m.id}`),
+        ...DATA.times.map(t => `time_${t.id}`),
+        ...DATA.weathers.map(w => `weather_${w.id}`),
+      ];
+      const detailRes = await fetchKeysThrottled(detailKeys, 4, 180);
+      const moodCounts = detailRes.slice(0, DATA.moods.length).map(x => x.val);
+      const timeCounts = detailRes.slice(DATA.moods.length, DATA.moods.length + DATA.times.length).map(x => x.val);
+      const weatherCounts = detailRes.slice(DATA.moods.length + DATA.times.length).map(x => x.val);
       const unlockedKinds = moodCounts.filter(c => c > 0).length;
 
-      setTxt('kpi-pv', pv);
-      setTxt('kpi-uv', uv);
-      setTxt('kpi-blend', blend);
       setTxt('kpi-kinds', `${unlockedKinds} / ${DATA.moods.length}`);
-      setTxt('stats-keep-line', `累计收入个人卡册：${keep} 次（实时汇总全站所有访客）`);
 
       const renderBars = (containerId, items) => {
         const box = document.getElementById(containerId);
@@ -2876,18 +2903,35 @@
 
     function hitCounter(key) {
       try {
-        fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NS}/${key}`, { mode: 'cors' }).catch(() => {});
+        fetch(`https://abacus.jasoncameron.dev/hit/${STATS_NS}/${key}`, { mode: 'cors', cache: 'no-store' }).catch(() => {});
       } catch {}
     }
-    async function getCounter(key) {
+    async function getCounter(key, retry = 1) {
       try {
-        const r = await fetch(`https://abacus.jasoncameron.dev/get/${STATS_NS}/${key}`, { mode: 'cors' });
-        if (!r.ok) return 0;
+        const r = await fetch(`https://abacus.jasoncameron.dev/get/${STATS_NS}/${key}`, { mode: 'cors', cache: 'no-store' });
+        if (r.status === 404) return { ok: true, val: 0 };
+        if (r.status === 429 && retry > 0) {
+          await new Promise(res => setTimeout(res, 650));
+          return getCounter(key, retry - 1);
+        }
+        if (!r.ok) return { ok: false, val: 0 };
         const j = await r.json();
-        return typeof j.value === 'number' ? j.value : 0;
+        return { ok: true, val: typeof j.value === 'number' ? j.value : 0 };
       } catch {
-        return 0;
+        return { ok: false, val: 0 };
       }
+    }
+    async function fetchKeysThrottled(keys, batchSize = 4, delayMs = 180) {
+      const results = [];
+      for (let i = 0; i < keys.length; i += batchSize) {
+        const chunk = keys.slice(i, i + batchSize);
+        const res = await Promise.all(chunk.map(k => getCounter(k)));
+        results.push(...res);
+        if (i + batchSize < keys.length) {
+          await new Promise(r => setTimeout(r, delayMs));
+        }
+      }
+      return results;
     }
     function trackBlendEvent(timeId, weatherId, moodId) {
       hitCounter('blend_total');
@@ -2896,13 +2940,13 @@
       if (moodId) hitCounter(`mood_${moodId}`);
     }
 
-    // Track PV & unique UV silently on page load
+    // Track PV & unique UV silently on page load (keys >= 3 chars required by Abacus!)
     (function trackPageVisit() {
-      hitCounter('pv');
+      hitCounter('page_views');
       try {
-        if (!localStorage.getItem('scent_uv_counted_v1')) {
-          localStorage.setItem('scent_uv_counted_v1', '1');
-          hitCounter('uv');
+        if (!localStorage.getItem('scent_uv_counted_v2')) {
+          localStorage.setItem('scent_uv_counted_v2', '1');
+          hitCounter('unique_visitors');
         }
       } catch {}
     })();
@@ -2961,27 +3005,37 @@
     async function loadStatsDashboard() {
       const setTxt = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
       setTxt('kpi-pv', '…'); setTxt('kpi-uv', '…'); setTxt('kpi-blend', '…'); setTxt('kpi-kinds', '…');
+      setTxt('stats-keep-line', '正在同步全站实时数据…');
 
-      const [pv, uv, blend, keep, ...rest] = await Promise.all([
-        getCounter('pv'),
-        getCounter('uv'),
+      // Step 1: Load 4 core KPIs first so numbers show up immediately without burst rate-limit
+      const [pvR, uvR, blendR, keepR] = await Promise.all([
+        getCounter('page_views'),
+        getCounter('unique_visitors'),
         getCounter('blend_total'),
         getCounter('keep_total'),
-        ...DATA.moods.map(m => getCounter(`mood_${m.id}`)),
-        ...DATA.times.map(t => getCounter(`time_${t.id}`)),
-        ...DATA.weathers.map(w => getCounter(`weather_${w.id}`)),
       ]);
 
-      const moodCounts = rest.slice(0, DATA.moods.length);
-      const timeCounts = rest.slice(DATA.moods.length, DATA.moods.length + DATA.times.length);
-      const weatherCounts = rest.slice(DATA.moods.length + DATA.times.length);
+      const anyOk = pvR.ok || uvR.ok || blendR.ok || keepR.ok;
+      setTxt('kpi-pv', pvR.val);
+      setTxt('kpi-uv', uvR.val);
+      setTxt('kpi-blend', blendR.val);
+      setTxt('stats-keep-line', anyOk
+        ? `累计收入个人卡册：${keepR.val} 次（实时汇总全站所有访客）`
+        : '⚠️ 当前网络暂时无法连接统计服务器（请切换网络或点右上角刷新重试）');
+
+      // Step 2: Load 12 moods + 4 times + 4 weathers gently in small batches
+      const detailKeys = [
+        ...DATA.moods.map(m => `mood_${m.id}`),
+        ...DATA.times.map(t => `time_${t.id}`),
+        ...DATA.weathers.map(w => `weather_${w.id}`),
+      ];
+      const detailRes = await fetchKeysThrottled(detailKeys, 4, 180);
+      const moodCounts = detailRes.slice(0, DATA.moods.length).map(x => x.val);
+      const timeCounts = detailRes.slice(DATA.moods.length, DATA.moods.length + DATA.times.length).map(x => x.val);
+      const weatherCounts = detailRes.slice(DATA.moods.length + DATA.times.length).map(x => x.val);
       const unlockedKinds = moodCounts.filter(c => c > 0).length;
 
-      setTxt('kpi-pv', pv);
-      setTxt('kpi-uv', uv);
-      setTxt('kpi-blend', blend);
       setTxt('kpi-kinds', `${unlockedKinds} / ${DATA.moods.length}`);
-      setTxt('stats-keep-line', `累计收入个人卡册：${keep} 次（实时汇总全站所有访客）`);
 
       const renderBars = (containerId, items) => {
         const box = document.getElementById(containerId);
