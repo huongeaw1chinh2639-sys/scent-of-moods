@@ -2098,12 +2098,23 @@
       }
       return results;
     }
-    function gcEvent(path, title) {
+    const GC_ENDPOINT = 'https://halcyon-scent-20261221.goatcounter.com/count';
+    function gcTrack(path, title, isEvent = false) {
       try {
-        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-          window.goatcounter.count({ path, title: title || path, event: true });
-        }
+        const params = new URLSearchParams({
+          p: path,
+          t: title || document.title,
+          r: document.referrer || '',
+          s: `${window.screen.width},${window.screen.height},${window.devicePixelRatio || 1}`,
+          rnd: Math.random().toString(36).slice(2),
+        });
+        if (isEvent) params.set('e', 'true');
+        const img = new Image();
+        img.src = `${GC_ENDPOINT}?${params.toString()}`;
       } catch {}
+    }
+    function gcEvent(path, title) {
+      gcTrack(path, title, true);
     }
     function trackBlendEvent(timeId, weatherId, moodId) {
       hitCounter('blend_total');
@@ -2114,8 +2125,9 @@
       gcEvent(`blend/${moodId || 'unknown'}`, `调香 · ${m ? m.cn : moodId}`);
     }
 
-    // Track PV & unique UV silently on page load (keys >= 3 chars required by Abacus!)
+    // Track PV & unique UV silently on page load (Abacus + Direct GoatCounter Pixel)
     (function trackPageVisit() {
+      gcTrack('/scent-of-moods/', '情绪气味台 · The Scent of Moods', false);
       hitCounter('page_views');
       try {
         if (!localStorage.getItem('scent_uv_counted_v2')) {
@@ -2945,12 +2957,23 @@
       }
       return results;
     }
-    function gcEvent(path, title) {
+    const GC_ENDPOINT = 'https://halcyon-scent-20261221.goatcounter.com/count';
+    function gcTrack(path, title, isEvent = false) {
       try {
-        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
-          window.goatcounter.count({ path, title: title || path, event: true });
-        }
+        const params = new URLSearchParams({
+          p: path,
+          t: title || document.title,
+          r: document.referrer || '',
+          s: `${window.screen.width},${window.screen.height},${window.devicePixelRatio || 1}`,
+          rnd: Math.random().toString(36).slice(2),
+        });
+        if (isEvent) params.set('e', 'true');
+        const img = new Image();
+        img.src = `${GC_ENDPOINT}?${params.toString()}`;
       } catch {}
+    }
+    function gcEvent(path, title) {
+      gcTrack(path, title, true);
     }
     function trackBlendEvent(timeId, weatherId, moodId) {
       hitCounter('blend_total');
@@ -2961,8 +2984,9 @@
       gcEvent(`blend/${moodId || 'unknown'}`, `调香 · ${m ? m.cn : moodId}`);
     }
 
-    // Track PV & unique UV silently on page load (keys >= 3 chars required by Abacus!)
+    // Track PV & unique UV silently on page load (Abacus + Direct GoatCounter Pixel)
     (function trackPageVisit() {
+      gcTrack('/scent-of-moods/', '情绪气味台 · The Scent of Moods', false);
       hitCounter('page_views');
       try {
         if (!localStorage.getItem('scent_uv_counted_v2')) {
@@ -3078,6 +3102,5 @@
 
     updateNav();
   </script>
-  <script data-goatcounter="https://halcyon-scent-20261221.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
