@@ -1915,6 +1915,7 @@
           <div style="font-size:18px;font-weight:700;margin-top:2px;">情绪气味台 · 专属数据面板</div>
         </div>
         <div style="display:flex;gap:8px;align-items:center;">
+          <a href="https://halcyon-scent-20261221.goatcounter.com/" target="_blank" rel="noopener" class="pill-btn" style="padding:6px 14px;font-size:12px;text-decoration:none;">专业后台 ↗</a>
           <button class="pill-btn" id="stats-refresh-btn" style="padding:6px 14px;font-size:12px;display:none;" onclick="loadStatsDashboard()">刷新</button>
           <button class="pill-btn" style="padding:6px 14px;font-size:12px;" onclick="closeStatsModal()">关闭</button>
         </div>
@@ -2097,11 +2098,20 @@
       }
       return results;
     }
+    function gcEvent(path, title) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path, title: title || path, event: true });
+        }
+      } catch {}
+    }
     function trackBlendEvent(timeId, weatherId, moodId) {
       hitCounter('blend_total');
       if (timeId) hitCounter(`time_${timeId}`);
       if (weatherId) hitCounter(`weather_${weatherId}`);
       if (moodId) hitCounter(`mood_${moodId}`);
+      const m = DATA.moods.find(x => x.id === moodId);
+      gcEvent(`blend/${moodId || 'unknown'}`, `调香 · ${m ? m.cn : moodId}`);
     }
 
     // Track PV & unique UV silently on page load (keys >= 3 chars required by Abacus!)
@@ -2223,6 +2233,7 @@
         if (num === 3) syncBlendingUI();
         if (num === 4) startCardDispense();
         if (num === 5) prepareAlbumChapter();
+        gcEvent(`chapter/0${num}`, `进入第 0${num} 章`);
         veil.classList.remove('active');
         setTimeout(() => { state.transitioning = false; }, 350);
       }, 360);
@@ -2709,6 +2720,7 @@
       } else {
         state.archive.unshift(entry);
         hitCounter('keep_total');
+        gcEvent('keep/card', '收入气味卡册');
       }
       persistArchive(state.archive);
     }
@@ -2933,11 +2945,20 @@
       }
       return results;
     }
+    function gcEvent(path, title) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+          window.goatcounter.count({ path, title: title || path, event: true });
+        }
+      } catch {}
+    }
     function trackBlendEvent(timeId, weatherId, moodId) {
       hitCounter('blend_total');
       if (timeId) hitCounter(`time_${timeId}`);
       if (weatherId) hitCounter(`weather_${weatherId}`);
       if (moodId) hitCounter(`mood_${moodId}`);
+      const m = DATA.moods.find(x => x.id === moodId);
+      gcEvent(`blend/${moodId || 'unknown'}`, `调香 · ${m ? m.cn : moodId}`);
     }
 
     // Track PV & unique UV silently on page load (keys >= 3 chars required by Abacus!)
@@ -3057,5 +3078,6 @@
 
     updateNav();
   </script>
+  <script data-goatcounter="https://halcyon-scent-20261221.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
